@@ -59,9 +59,10 @@ const CONFIG = {
   AUTOMATION: {
     // Minutes a status change waits before its email is sent (undo window).
     // Override with Script Property UNDO_MINUTES (e.g. 2 while testing).
-    UNDO_MINUTES_DEFAULT: 10,
+    UNDO_MINUTES_DEFAULT: 2,
     // How often the timer runs processPending (allowed: 1, 5, 10, 15, 30).
-    TIMER_MINUTES: 10,
+    // 5 minutes + a 2-minute undo window = emails 2 to 7 minutes after a change.
+    TIMER_MINUTES: 5,
     // Editing any of these columns re-queues the row.
     // Approvals are watched too (Part 7), so an accidental tick can be undone.
     WATCHED_HEADERS: ['status', 'interview_datetime', 'offer_approved', 'announce_approved'],

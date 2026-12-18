@@ -2,6 +2,18 @@
 
 All notable changes to this project are listed here, newest first.
 
+## [0.9.1] – 2026-12-18
+
+Changes from manual end-to-end testing.
+
+### Changed
+- "Application received" is sent instantly when the form is submitted (no undo window needed)
+- Undo window 10 → 2 minutes; timer every 10 → 5 minutes: HR status emails go out 2 to 7 minutes after a change
+- `setup()` re-creates the processPending timer so a new interval takes effect
+
+### Fixed
+- New applicants were added at row 501 (below empty checkbox rows) instead of the next free row
+
 ## [0.9.0] – 2026-12-18
 
 Feature-complete test version (all 8 parts). 1.0.0 will be the first company (live) install.

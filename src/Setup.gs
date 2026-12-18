@@ -23,6 +23,9 @@ function setup() {
   installTrigger_('onEditInstalled', function (builder) {
     return builder.forSpreadsheet(ss).onEdit();
   });
+  // The timer is always re-created, so a change to TIMER_MINUTES takes
+  // effect the next time setup() runs.
+  removeTriggers_('processPending');
   installTrigger_('processPending', function (builder) {
     return builder.timeBased().everyMinutes(CONFIG.AUTOMATION.TIMER_MINUTES);
   });
@@ -100,6 +103,13 @@ function getOrCreateForm_(ss) {
 
   props.setProperty(CONFIG.FORM.PROPERTY_KEY, form.getId());
   return form;
+}
+
+/** Deletes every trigger for a handler. */
+function removeTriggers_(handlerName) {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === handlerName) ScriptApp.deleteTrigger(t);
+  });
 }
 
 /** Creates a trigger for a handler only if one does not already exist. */

@@ -21,7 +21,7 @@ Nothing to do. The candidate gets "Application received" automatically.
 2. Set **status** to **Round 1 – Scheduled** (or Round 2 / Round 3).
 3. Make sure **send_email** is ticked.
 
-Within about 20 minutes the system creates a Google Meet meeting, invites the candidate and interviewer, and emails the candidate. The Meet link appears in the **meet_link** column. A reminder goes out automatically 24 hours before.
+Within about 2 to 7 minutes the system creates a Google Meet meeting, invites the candidate and interviewer, and emails the candidate. The Meet link appears in the **meet_link** column. A reminder goes out automatically 24 hours before.
 
 ### Change the interview time
 Change **interview_datetime**. The same meeting moves, the Meet link stays the same, and the candidate gets an updated invite.
@@ -40,7 +40,7 @@ Change **interview_datetime**. The same meeting moves, the Meet link stays the s
 
 ## Made a mistake?
 
-Every change waits **10 minutes** before any email goes out. Change the status (or untick the box) back within 10 minutes and nothing is sent.
+Every change waits **2 minutes** before any email goes out. Change the status (or untick the box) back within 2 minutes and nothing is sent.
 
 ## What the processing_state column means
 
