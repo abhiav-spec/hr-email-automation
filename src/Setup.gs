@@ -30,6 +30,10 @@ function setup() {
   installTrigger_('sendReminders', function (builder) {
     return builder.timeBased().everyHours(1);
   });
+  // Part 8: daily summary for HR at about 6 PM IST.
+  installTrigger_('dailySummary', function (builder) {
+    return builder.timeBased().atHour(18).everyDays(1).inTimezone(CONFIG.TIME_ZONE);
+  });
 
   const msg = 'Setup complete.\n\n' +
     'Form (share this link with candidates):\n' + form.getPublishedUrl() + '\n\n' +
