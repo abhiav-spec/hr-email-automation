@@ -114,20 +114,52 @@ function processPending() {
         counts.sent++;
       } catch (err) {
         const message = String(err && err.message ? err.message : err);
-        const state = message.indexOf('Missing value') === 0 ? CONFIG.STATE.FLAGGED : CONFIG.STATE.FAILED;
+
+        // Daily limit reached: keep the row Pending and stop this run.
+        if (message.indexOf(QUOTA_ERROR_PREFIX) === 0) {
+          Logger.log(message);
+          counts.waiting++;
+          break;
+        }
+
+        let state;
+        let result;
+        if (message.indexOf('Missing value') === 0) {
+          // HR must fix the data; retrying would not help.
+          state = CONFIG.STATE.FLAGGED;
+          result = CONFIG.STATE.FLAGGED;
+        } else if (failedAttempts_(row.candidate_id, templateKey, row.status_changed_at) < 1) {
+          // First failure: keep Pending so the next run tries once more.
+          state = CONFIG.STATE.PENDING;
+          result = 'Retry';
+        } else {
+          state = CONFIG.STATE.FAILED;
+          result = CONFIG.STATE.FAILED;
+        }
         logSend_({ candidateId: row.candidate_id, templateKey: templateKey, to: row.email,
-          result: state, error: message });
+          result: result, error: message });
         updateRowByHeaders_(sheet, row._row, {
           processing_state: state,
-          last_email: templateKey + ': ' + message,
+          last_email: templateKey + ': ' + (result === 'Retry' ? 'will retry once: ' : '') + message,
         });
         counts.failed++;
       }
     }
 
     Logger.log('processPending: sent ' + counts.sent + ', failed or flagged ' + counts.failed +
-      ', waiting (undo window) ' + counts.waiting + ', later parts ' + counts.later +
+      ', waiting ' + counts.waiting + ', later parts ' + counts.later +
       ', no email ' + counts.noEmail + ', skipped ' + counts.skipped);
+  } catch (fatal) {
+    // Something stopped the whole run (for example a renamed header or tab).
+    const msg = String(fatal && fatal.message ? fatal.message : fatal);
+    Logger.log('processPending stopped: ' + msg);
+    try {
+      notifyAdmin_('Email automation stopped', 'The automatic email run could not finish.\n\nReason: ' + msg +
+        '\n\nNo emails are being sent until this is fixed.');
+    } catch (ignore) {
+      // If even the alert fails, the error below still shows in Executions.
+    }
+    throw fatal;
   } finally {
     lock.releaseLock();
   }

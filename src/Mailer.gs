@@ -4,6 +4,27 @@
  * unlike GmailApp, which asks for full mailbox access.
  */
 
+/** Errors starting with this text mean "stop for today, keep the row Pending". */
+const QUOTA_ERROR_PREFIX = 'QUOTA: ';
+
+/**
+ * Emails the script owner about a problem that stops the automation.
+ * Sent at most once per hour per problem, so a broken header does not
+ * produce an email every 10 minutes.
+ */
+function notifyAdmin_(subject, details) {
+  const cache = CacheService.getScriptCache();
+  const key = 'alert_' + Utilities.base64Encode(subject).slice(0, 200);
+  if (cache.get(key)) return;
+  cache.put(key, '1', 60 * 60);
+  MailApp.sendEmail({
+    to: Session.getEffectiveUser().getEmail(),
+    subject: '[HR Automation alert] ' + subject,
+    body: details + '\n\nOpen the Apps Script project > Executions for the full error.',
+    name: CONFIG.EMAIL.SENDER_NAME,
+  });
+}
+
 /** True unless the Script Property TEST_MODE is set to "false". */
 function isTestMode_() {
   const v = PropertiesService.getScriptProperties().getProperty('TEST_MODE');
@@ -36,7 +57,7 @@ function sendEmail_(to, rendered) {
   }
 
   const quota = MailApp.getRemainingDailyQuota();
-  if (quota < 1) throw new Error('Daily email quota used up; will retry tomorrow.');
+  if (quota < 1) throw new Error(QUOTA_ERROR_PREFIX + 'daily email limit reached; will send on the next day.');
 
   MailApp.sendEmail({
     to: recipient,

@@ -18,6 +18,23 @@ function logSend_(entry) {
 }
 
 /**
+ * How many times sending this template to this candidate has failed
+ * since the row was last queued (so an old failure that HR has since
+ * fixed does not count against a new attempt).
+ */
+function failedAttempts_(candidateId, templateKey, since) {
+  const sinceMs = since instanceof Date ? since.getTime() : 0;
+  const rows = getRowObjects_(getSheet_(CONFIG.SHEETS.LOG));
+  return rows.filter(function (r) {
+    const t = r.timestamp instanceof Date ? r.timestamp.getTime() : 0;
+    return r.candidate_id === candidateId &&
+      r.template_key === templateKey &&
+      (r.result === 'Failed' || r.result === 'Retry') &&
+      t >= sinceMs;
+  }).length;
+}
+
+/**
  * True if this template was already sent successfully to this candidate.
  * For interview invites pass a marker (event ID + start time) so a
  * rescheduled interview gets a new invite, but the same one is never sent twice.
