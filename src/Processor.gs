@@ -26,7 +26,7 @@ const STATUS_ACTIONS = {
   'Round 2 – Scheduled': { template: 'round2_invite', interviewRound: 2 },
   'Round 2 – Selected': { none: true },
   'Round 3 – Scheduled': { template: 'round3_invite', interviewRound: 3 },
-  'Selected – Offer': { later: 'Part 7: needs offer approval' },
+  'Selected – Offer': { offer: true },
   'Rejected': { template: 'rejection', cancelInterview: true },
   'On hold': { template: 'on_hold' },
   'Withdrawn': { template: 'withdrawal_confirmation', cancelInterview: true },
@@ -54,7 +54,7 @@ function processPending() {
       ['timestamp', 'candidate_id', 'template_key', 'to', 'result', 'error', 'event_id']);
     const rows = getRowObjects_(sheet);
     const waitMs = undoMinutes_() * 60 * 1000;
-    const counts = { sent: 0, failed: 0, waiting: 0, later: 0, noEmail: 0, skipped: 0 };
+    const counts = { sent: 0, failed: 0, waiting: 0, waitingApproval: 0, later: 0, noEmail: 0, skipped: 0 };
 
     for (let i = 0; i < rows.length; i++) {
       if (Date.now() - started > CONFIG.AUTOMATION.MAX_RUN_MS) {
@@ -79,6 +79,27 @@ function processPending() {
       // Undo window: wait until the change is old enough.
       const changedAt = row.status_changed_at instanceof Date ? row.status_changed_at.getTime() : 0;
       if (changedAt && Date.now() - changedAt < waitMs) { counts.waiting++; continue; }
+
+      // Part 7: offer and announcement, each behind an HR manager approval.
+      if (action.offer) {
+        try {
+          const result = processOfferRow_(sheet, row);
+          if (result === 'sent') counts.sent++;
+          else if (result === 'waiting') counts.waitingApproval++;
+        } catch (err) {
+          const message = String(err && err.message ? err.message : err);
+          if (message.indexOf(QUOTA_ERROR_PREFIX) === 0) { counts.waiting++; break; }
+          const flagged = message.indexOf('Missing value') === 0;
+          logSend_({ candidateId: row.candidate_id, templateKey: 'offer', to: row.email,
+            result: flagged ? CONFIG.STATE.FLAGGED : CONFIG.STATE.FAILED, error: message });
+          updateRowByHeaders_(sheet, row._row, {
+            processing_state: flagged ? CONFIG.STATE.FLAGGED : CONFIG.STATE.FAILED,
+            last_email: 'offer: ' + message,
+          });
+          counts.failed++;
+        }
+        continue;
+      }
 
       const templateKey = action.template;
 
@@ -152,7 +173,8 @@ function processPending() {
     }
 
     Logger.log('processPending: sent ' + counts.sent + ', failed or flagged ' + counts.failed +
-      ', waiting ' + counts.waiting + ', later parts ' + counts.later +
+      ', waiting ' + counts.waiting + ', waiting approval ' + counts.waitingApproval +
+      ', later parts ' + counts.later +
       ', no email ' + counts.noEmail + ', skipped ' + counts.skipped);
   } catch (fatal) {
     // Something stopped the whole run (for example a renamed header or tab).

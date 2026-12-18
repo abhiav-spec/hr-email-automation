@@ -58,7 +58,7 @@ If any placeholder in a template has no value for a candidate, the email is not 
 - **Subject:** Offer of employment: {Role} at {CompanyName}
 
 ```html
-<p>Dear {Name},</p><p>We are delighted to offer you the position of <b>{Role}</b> in our <b>{Department}</b> team at {CompanyName}.</p><ul><li><b>Joining date:</b> {JoiningDate}</li><li><b>Reporting manager:</b> {ReportingManager}</li></ul><p>Your offer letter with full details is attached. Please reply to this email to confirm your acceptance, and send the documents listed in the offer letter before your joining date.</p><p>We look forward to welcoming you.</p><p>Regards,<br>HR Team<br>{CompanyName}</p><p style="color:#666;font-size:12px">Questions? Reply to this email or write to {HRContact}.</p>
+<p>Dear {Name},</p><p>We are delighted to offer you the position of <b>{Role}</b> in our <b>{Department}</b> team at {CompanyName}.</p><ul><li><b>Joining date:</b> {JoiningDate}</li><li><b>Reporting manager:</b> {ReportingManager}</li></ul><p>Your formal offer letter will be shared with you separately by our HR team. Please reply to this email to confirm your acceptance.</p><p>We look forward to welcoming you.</p><p>Regards,<br>HR Team<br>{CompanyName}</p><p style="color:#666;font-size:12px">Questions? Reply to this email or write to {HRContact}.</p>
 ```
 
 

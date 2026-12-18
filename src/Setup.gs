@@ -26,6 +26,10 @@ function setup() {
   installTrigger_('processPending', function (builder) {
     return builder.timeBased().everyMinutes(CONFIG.AUTOMATION.TIMER_MINUTES);
   });
+  // Part 7: interview reminders, checked every hour.
+  installTrigger_('sendReminders', function (builder) {
+    return builder.timeBased().everyHours(1);
+  });
 
   const msg = 'Setup complete.\n\n' +
     'Form (share this link with candidates):\n' + form.getPublishedUrl() + '\n\n' +

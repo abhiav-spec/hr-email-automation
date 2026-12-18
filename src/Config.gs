@@ -63,7 +63,11 @@ const CONFIG = {
     // How often the timer runs processPending (allowed: 1, 5, 10, 15, 30).
     TIMER_MINUTES: 10,
     // Editing any of these columns re-queues the row.
-    WATCHED_HEADERS: ['status', 'interview_datetime'],
+    // Approvals are watched too (Part 7), so an accidental tick can be undone.
+    WATCHED_HEADERS: ['status', 'interview_datetime', 'offer_approved', 'announce_approved'],
+    // Reminder window (Part 7): interviews starting between these many hours from now.
+    REMINDER_FROM_HOURS: 22,
+    REMINDER_TO_HOURS: 25,
     // Stop a run after this long so it never hits Google's 6-minute limit.
     MAX_RUN_MS: 5 * 60 * 1000,
   },
