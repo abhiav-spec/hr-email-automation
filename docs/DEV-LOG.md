@@ -9,7 +9,7 @@ Development happens first in a personal Google account with fake candidates only
 
 | Part | Scope | Status |
 |---|---|---|
-| 1 | Sheet setup: 4 tabs, columns, dropdowns, checkboxes | Not started |
+| 1 | Sheet setup: 4 tabs, columns, dropdowns, checkboxes | Done |
 | 2 | Application intake: Google Form linked to the sheet, candidate ID | Not started |
 | 3 | Basic email sending: template engine, placeholders, "Application received" | Not started |
 | 4 | Status automation: onEdit trigger, 10-minute undo window, timed job, candidate emails | Not started |
@@ -23,6 +23,30 @@ Development happens first in a personal Google account with fake candidates only
 - PRD and TRD written and stored in `docs/`.
 - Stack chosen: Google Apps Script (free, no server, data stays in Google Workspace).
 - Decided: no real candidate data in the test account; test emails only to the developer's own addresses.
+
+## Part 1 – Sheet setup – 2026-12-18
+
+**Built:**
+- Google Sheet "HR Recruitment – TEST" in the personal test account, time zone Asia/Kolkata.
+- 4 tabs: Candidates (22 columns), Email templates (10 template rows, wording pending), Departments, Email log.
+- Dropdowns: status (10 values), interview duration (30/45/60), department (from Departments tab), template recipient type.
+- Validation: email format on candidate, interviewer and mailing-list emails; valid dates on interview date-time and joining date.
+- Checkboxes: send_email, offer_approved, announce_approved, template and department `active`.
+- Colour-coded header (form / HR / HR manager / script); frozen header and first two columns.
+- Warning-only protection on the header row, script columns and the Email log tab.
+- Test data: 2 fake candidates and 2 departments, all using `+alias` addresses of the developer's Gmail.
+- Full layout documented in `sheet-structure.md`.
+
+**Tested:** read back the sheet; dropdowns, checkboxes and validation rules are in place on the Candidates tab.
+
+**Problems and fixes:**
+- Locale `en_IN` is not accepted by the Sheets API; used `en_GB` (day-month date order) with time zone Asia/Kolkata.
+
+**Decisions:**
+- "Round N – Selected" sends no email on its own; the next invite goes out when HR sets "Round N+1 – Scheduled" with a date. This keeps every invite tied to a real date and Meet link.
+- Protection is warning-only in the test account (single owner). In the company account, script columns will be locked to the HR mailbox.
+
+**Next:** Part 2 – application intake (Google Form linked to the sheet, candidate ID).
 
 <!-- Add an entry per part:
 ## Part N – <title> – <date>
