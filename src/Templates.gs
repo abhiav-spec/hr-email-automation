@@ -41,6 +41,9 @@ function placeholderValues_(candidate) {
     JoiningDate: joining ? Utilities.formatDate(joining, tz, 'd MMMM yyyy') : '',
     Department: candidate.department,
     ReportingManager: candidate.reporting_manager,
+    CandidateEmail: candidate.email,
+    Phone: candidate.phone,
+    CVLink: candidate.cv_link,
     HRContact: hrContactEmail_(),
     CompanyName: CONFIG.EMAIL.COMPANY_NAME,
   };
@@ -76,6 +79,18 @@ function renderTemplate_(templateKey, candidate) {
   const subject = fillPlaceholders_(t.subject, values, false);
   const html = fillPlaceholders_(t.body_html, values, true);
   return { subject: subject, html: html, text: htmlToText_(html) };
+}
+
+/**
+ * Renders a template with extra fallback values for fields that may be
+ * empty (used for the interviewer email, where a missing phone number
+ * should not stop the email).
+ */
+function renderTemplateWithDefaults_(templateKey, candidate, defaults) {
+  const t = getTemplate_(templateKey);
+  const values = Object.assign({}, defaults, placeholderValues_(candidate));
+  const html = fillPlaceholders_(t.body_html, values, true);
+  return { subject: fillPlaceholders_(t.subject, values, false), html: html, text: htmlToText_(html) };
 }
 
 function escapeHtml_(s) {

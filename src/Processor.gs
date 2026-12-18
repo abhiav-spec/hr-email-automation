@@ -2,7 +2,7 @@
  * Processor.gs
  * Finds candidate rows waiting for an email and sends it.
  *
- * Runs automatically every 10 minutes (time-driven trigger installed by
+ * Runs automatically every 5 minutes (time-driven trigger installed by
  * setup()), and can also be run by hand from the editor.
  *
  * A row is sent only when ALL of these are true:
@@ -124,6 +124,8 @@ function processPending() {
         }
 
         if (alreadySent_(row.candidate_id, templateKey, marker)) {
+          // Candidate already has it; still make sure the interviewer got theirs.
+          if (action.interviewRound) sendInterviewerBrief_(row, marker);
           updateRowByHeaders_(sheet, row._row, { processing_state: CONFIG.STATE.SENT });
           counts.skipped++;
           continue;
@@ -132,6 +134,8 @@ function processPending() {
         const to = sendCandidateEmail_(row, templateKey);
         logSend_({ candidateId: row.candidate_id, templateKey: templateKey, to: to, result: 'Sent',
           eventId: marker || '' });
+        // The interviewer gets their own email with candidate details.
+        if (action.interviewRound) sendInterviewerBrief_(row, marker);
         updateRowByHeaders_(sheet, row._row, {
           processing_state: CONFIG.STATE.SENT,
           last_email: templateKey,
@@ -189,5 +193,36 @@ function processPending() {
     throw fatal;
   } finally {
     lock.releaseLock();
+  }
+}
+
+/**
+ * Sends the interviewer their own email (template interviewer_brief):
+ * candidate details, CV, round, time and Meet link. Sent once per
+ * interview (same marker as the candidate invite), so a reschedule sends
+ * a fresh one. A failure here is logged and reported to the admin but
+ * never blocks the candidate's email.
+ */
+function sendInterviewerBrief_(row, marker) {
+  const key = 'interviewer_brief';
+  const to = String(row.interviewer_email || '').trim();
+  if (!to || alreadySent_(row.candidate_id, key, marker)) return;
+  try {
+    const rendered = renderTemplateWithDefaults_(key, row, {
+      Phone: 'Not provided',
+      CVLink: 'Not provided',
+    });
+    const sentTo = sendEmail_(to, rendered);
+    logSend_({ candidateId: row.candidate_id, templateKey: key, to: sentTo, result: 'Sent',
+      eventId: marker || '' });
+  } catch (err) {
+    const message = String(err && err.message ? err.message : err);
+    logSend_({ candidateId: row.candidate_id, templateKey: key, to: to, result: CONFIG.STATE.FAILED,
+      error: message, eventId: marker || '' });
+    try {
+      notifyAdmin_('Interviewer email failed',
+        'The interviewer email for ' + row.candidate_id + ' (' + to + ') could not be sent.\n\nReason: ' +
+        message + '\n\nThe candidate invite was sent. Please forward the interview details to the interviewer.');
+    } catch (ignore) {}
   }
 }

@@ -40,10 +40,13 @@ function upsertInterviewEvent_(row, round) {
   const testMode = isTestMode_();
 
   const guests = [String(row.email).trim(), String(row.interviewer_email).trim()];
+  // Candidate and interviewer both see this text, so keep it neutral:
+  // no candidate ID, phone or interviewer details. The interviewer gets
+  // those in a separate email (interviewer_brief).
   const description =
-    'Round ' + round + ' interview for ' + row.role + ' at ' + CONFIG.EMAIL.COMPANY_NAME + '.\n' +
-    'Candidate: ' + row.name + ' (' + row.candidate_id + ')\n' +
-    'Interviewer: ' + row.interviewer_email +
+    'Round ' + round + ' interview for the ' + row.role + ' role at ' + CONFIG.EMAIL.COMPANY_NAME + '.\n' +
+    'Join using the Google Meet link in this invitation.\n' +
+    'Questions: ' + hrContactEmail_() +
     (testMode ? '\n\nTEST MODE: guests not invited. In live use these would be invited: ' + guests.join(', ') : '');
 
   const resource = {

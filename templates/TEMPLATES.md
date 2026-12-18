@@ -115,3 +115,15 @@ If any placeholder in a template has no value for a candidate, the email is not 
 ```html
 <p>Dear {Name},</p><p>As requested, we have withdrawn your application for the <b>{Role}</b> role. Any scheduled interview has been cancelled.</p><p>Thank you for your interest in {CompanyName}. You are welcome to apply again in the future.</p><p>Regards,<br>HR Team<br>{CompanyName}</p><p style="color:#666;font-size:12px">Questions? Reply to this email or write to {HRContact}.</p>
 ```
+
+
+## `interviewer_brief`
+
+- **Status:** Round 1/2/3 – Scheduled (sent together with the candidate invite)
+- **Sent to:** interviewer (`interviewer_email` column), never the candidate
+- **Subject:** Interview assigned: {Name} – Round {Round} – {Role}
+- **Extra placeholders:** {CandidateEmail}, {Phone}, {CVLink} (Phone and CVLink show "Not provided" if empty)
+
+```html
+<p>Hello,</p><p>You have been assigned to take the <b>Round {Round}</b> interview for the <b>{Role}</b> role. Details are below.</p><p><b>Candidate</b></p><ul><li><b>Name:</b> {Name}</li><li><b>Candidate ID:</b> {CandidateId}</li><li><b>Email:</b> {CandidateEmail}</li><li><b>Phone:</b> {Phone}</li><li><b>Role applied for:</b> {Role}</li><li><b>CV:</b> <a href="{CVLink}">{CVLink}</a></li></ul><p><b>Interview</b></p><ul><li><b>Round:</b> Round {Round}</li><li><b>Date:</b> {InterviewDate}</li><li><b>Time:</b> {InterviewTime}</li><li><b>Duration:</b> {Duration}</li><li><b>Google Meet:</b> <a href="{MeetLink}">{MeetLink}</a></li></ul><p>This meeting is already on your Google Calendar. Please review the CV before the interview and share your feedback with HR afterwards.</p><p>If you cannot take this interview at this time, please reply to this email so HR can reschedule.</p><p>Regards,<br>HR Team<br>{CompanyName}</p>
+```
