@@ -7,7 +7,7 @@
  */
 
 function setup() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = getSpreadsheet_();
   ss.setSpreadsheetTimeZone(CONFIG.TIME_ZONE);
 
   // Check that all four tabs exist before doing anything else.
@@ -25,7 +25,7 @@ function setup() {
     'Form editor:\n' + form.getEditUrl();
   Logger.log(msg);
   try {
-    SpreadsheetApp.getUi().alert(msg);
+    if (SpreadsheetApp.getActiveSpreadsheet()) SpreadsheetApp.getUi().alert(msg);
   } catch (err) {
     // No UI when run from the editor without the sheet open; the log has the links.
   }

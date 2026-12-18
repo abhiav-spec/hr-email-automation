@@ -5,9 +5,26 @@
  * so moving or adding columns does not break the script.
  */
 
+/**
+ * Returns the HR spreadsheet.
+ * Works both when the script is bound to the sheet (Extensions > Apps Script)
+ * and when it is a standalone project: then the sheet ID must be saved in
+ * Project Settings > Script Properties as SPREADSHEET_ID.
+ */
+function getSpreadsheet_() {
+  const active = SpreadsheetApp.getActiveSpreadsheet();
+  if (active) return active;
+  const id = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
+  if (!id) {
+    throw new Error('No spreadsheet found. Add a Script Property SPREADSHEET_ID ' +
+      '(Project Settings > Script Properties) with the ID of the HR sheet.');
+  }
+  return SpreadsheetApp.openById(id);
+}
+
 /** Returns a tab by name, or throws a clear error if it is missing. */
 function getSheet_(name) {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name);
+  const sheet = getSpreadsheet_().getSheetByName(name);
   if (!sheet) {
     throw new Error('Tab "' + name + '" not found. Do not rename the tabs.');
   }
