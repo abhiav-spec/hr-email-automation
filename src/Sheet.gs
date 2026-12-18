@@ -63,9 +63,26 @@ function appendRowByHeaders_(sheet, rowObject) {
   Object.keys(rowObject).forEach(function (h) {
     row[headerMap[h] - 1] = rowObject[h];
   });
-  const target = sheet.getLastRow() + 1;
+  // Not sheet.getLastRow(): empty checkboxes count as "used" rows, so the
+  // new row would land far below the data (bug found in manual testing).
+  const target = lastDataRow_(sheet) + 1;
+  if (target > sheet.getMaxRows()) sheet.insertRowsAfter(sheet.getMaxRows(), 50);
   sheet.getRange(target, 1, 1, width).setValues([row]);
   return target;
+}
+
+/**
+ * Last row that has a value in column A (the key column: candidate_id or
+ * timestamp). Rows below that only hold empty checkboxes or formatting.
+ */
+function lastDataRow_(sheet) {
+  const last = sheet.getLastRow();
+  if (last < 2) return 1;
+  const colA = sheet.getRange(1, 1, last, 1).getValues();
+  for (let r = colA.length - 1; r >= 1; r--) {
+    if (String(colA[r][0]).trim() !== '') return r + 1;
+  }
+  return 1;
 }
 
 /**
