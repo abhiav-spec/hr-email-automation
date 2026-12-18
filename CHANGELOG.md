@@ -2,6 +2,15 @@
 
 All notable changes to this project are listed here, newest first.
 
+## [0.7.0] – 2026-12-18
+
+### Added
+- Part 6: retry once before Failed, daily-quota handling, admin alert email on crash
+- `docs/steps/PART-6-safety.md` with 7 break-it test results
+
+### Fixed
+- A renamed or deleted header no longer stops emails silently: required headers are checked before every run
+
 ## [0.6.0] – 2026-12-18
 
 ### Added

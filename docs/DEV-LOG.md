@@ -14,7 +14,7 @@ Development happens first in a personal Google account with fake candidates only
 | 3 | Basic email sending: template engine, placeholders, "Application received" | Done |
 | 4 | Status automation: onEdit trigger, 10-minute undo window, timed job, candidate emails | Done |
 | 5 | Google Meet: calendar event, Meet link, guests, reschedule, cancel | Done |
-| 6 | Safety: duplicate check, required fields, lock, email log, failure handling | Not started |
+| 6 | Safety: duplicate check, required fields, lock, email log, failure handling | Done |
 | 7 | Offer approval, offer email, department announcement, 24-hour reminder | Not started |
 | 8 | Daily summary and full test checklist | Not started |
 
@@ -113,6 +113,18 @@ Full step-by-step notes: [steps/PART-5-google-meet.md](steps/PART-5-google-meet.
 **Problems and fixes:** none in code. The Calendar advanced service and its permission were added by the developer.
 
 **Next:** Part 6 – safety tests (duplicates, missing fields, failures, cancel), then Part 7.
+
+## Part 6 – Safety – 2026-12-18
+
+Full step-by-step notes: [steps/PART-6-safety.md](steps/PART-6-safety.md)
+
+**Built:** retry once then Failed; daily-quota handling (row stays Pending); admin alert email on crash (max once per hour); required-header check before every run.
+
+**Tested:** 7 break-it tests: duplicate, missing date, past date, cancel meeting on rejection, unticked send_email, failure with retry, renamed header.
+
+**Problems and fixes:** a renamed header made every row look empty, so emails stopped silently. Added a required-header check that stops the run and sends an alert. Re-tested: alert works.
+
+**Next:** Part 7 – offer approval, offer email, department announcement, 24-hour reminder.
 
 <!-- Add an entry per part:
 ## Part N – <title> – <date>
