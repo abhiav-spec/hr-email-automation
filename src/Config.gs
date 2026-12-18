@@ -44,6 +44,17 @@ const CONFIG = {
     CONSENT: 'Consent',
   },
 
+  // Email settings (Part 3)
+  EMAIL: {
+    SENDER_NAME: 'Atavishalla HR',
+    COMPANY_NAME: 'Atavishalla',
+    // Test mode: every email goes to the TEST_EMAIL Script Property (or the
+    // script owner's address) and gets "[TEST]" in the subject.
+    // Change only through the Script Property TEST_MODE = false.
+    TEST_MODE_DEFAULT: true,
+    TEST_SUBJECT_PREFIX: '[TEST] ',
+  },
+
   // Values written by the script
   STATUS: {
     APPLIED: 'Applied',

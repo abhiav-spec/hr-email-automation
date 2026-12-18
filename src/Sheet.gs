@@ -68,6 +68,33 @@ function appendRowByHeaders_(sheet, rowObject) {
   return target;
 }
 
+/**
+ * Reads all data rows of a tab as objects {header: value}.
+ * Each object also has _row: its row number in the sheet.
+ */
+function getRowObjects_(sheet) {
+  const lastRow = sheet.getLastRow();
+  const lastCol = sheet.getLastColumn();
+  if (lastRow < 2) return [];
+  const values = sheet.getRange(1, 1, lastRow, lastCol).getValues();
+  const headers = values[0].map(function (h) { return String(h).trim(); });
+  const rows = [];
+  for (let r = 1; r < values.length; r++) {
+    const obj = { _row: r + 1 };
+    headers.forEach(function (h, c) { if (h) obj[h] = values[r][c]; });
+    rows.push(obj);
+  }
+  return rows;
+}
+
+/** Updates some cells of one row, by header name. */
+function updateRowByHeaders_(sheet, rowNumber, changes) {
+  const headerMap = getHeaderMap_(sheet, Object.keys(changes));
+  Object.keys(changes).forEach(function (h) {
+    sheet.getRange(rowNumber, headerMap[h]).setValue(changes[h]);
+  });
+}
+
 /** Returns all values in a column (by header), excluding the header row. */
 function getColumnValues_(sheet, header) {
   const col = getHeaderMap_(sheet, [header])[header];

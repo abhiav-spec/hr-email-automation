@@ -1,0 +1,56 @@
+/**
+ * Mailer.gs
+ * Sends emails through MailApp. MailApp only needs permission to send mail,
+ * unlike GmailApp, which asks for full mailbox access.
+ */
+
+/** True unless the Script Property TEST_MODE is set to "false". */
+function isTestMode_() {
+  const v = PropertiesService.getScriptProperties().getProperty('TEST_MODE');
+  if (v === null) return CONFIG.EMAIL.TEST_MODE_DEFAULT;
+  return String(v).toLowerCase() !== 'false';
+}
+
+/** Where emails go in test mode: Script Property TEST_EMAIL, else the script owner. */
+function testRecipient_() {
+  return PropertiesService.getScriptProperties().getProperty('TEST_EMAIL') ||
+    Session.getEffectiveUser().getEmail();
+}
+
+/**
+ * Sends one email. Returns the address it was actually sent to.
+ * In test mode the real recipient is shown at the top of the body.
+ */
+function sendEmail_(to, rendered) {
+  let recipient = to;
+  let subject = rendered.subject;
+  let html = rendered.html;
+  let text = rendered.text;
+
+  if (isTestMode_()) {
+    recipient = testRecipient_();
+    subject = CONFIG.EMAIL.TEST_SUBJECT_PREFIX + subject;
+    const note = 'TEST MODE: in live use this email would go to ' + to;
+    html = '<p style="color:#b00020"><b>' + escapeHtml_(note) + '</b></p>' + html;
+    text = note + '\n\n' + text;
+  }
+
+  const quota = MailApp.getRemainingDailyQuota();
+  if (quota < 1) throw new Error('Daily email quota used up; will retry tomorrow.');
+
+  MailApp.sendEmail({
+    to: recipient,
+    subject: subject,
+    htmlBody: html,
+    body: text,
+    name: CONFIG.EMAIL.SENDER_NAME,
+    replyTo: hrContactEmail_(),
+  });
+  return recipient;
+}
+
+/** Renders a template for a candidate and sends it to the candidate. */
+function sendCandidateEmail_(candidate, templateKey) {
+  const rendered = renderTemplate_(templateKey, candidate);
+  return sendEmail_(candidate.email, rendered);
+}
