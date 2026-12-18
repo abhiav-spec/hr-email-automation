@@ -15,7 +15,7 @@ Development happens first in a personal Google account with fake candidates only
 | 4 | Status automation: onEdit trigger, 10-minute undo window, timed job, candidate emails | Done |
 | 5 | Google Meet: calendar event, Meet link, guests, reschedule, cancel | Done |
 | 6 | Safety: duplicate check, required fields, lock, email log, failure handling | Done |
-| 7 | Offer approval, offer email, department announcement, 24-hour reminder | Not started |
+| 7 | Offer approval, offer email, department announcement, 24-hour reminder | Done |
 | 8 | Daily summary and full test checklist | Not started |
 
 ## Planning – 2026-12-18
@@ -125,6 +125,18 @@ Full step-by-step notes: [steps/PART-6-safety.md](steps/PART-6-safety.md)
 **Problems and fixes:** a renamed header made every row look empty, so emails stopped silently. Added a required-header check that stops the run and sends an alert. Re-tested: alert works.
 
 **Next:** Part 7 – offer approval, offer email, department announcement, 24-hour reminder.
+
+## Part 7 – Offer, announcement, reminder – 2026-12-18
+
+Full step-by-step notes: [steps/PART-7-offer-and-announcement.md](steps/PART-7-offer-and-announcement.md)
+
+**Built:** `Offer.gs` (two-stage offer + announcement behind `offer_approved` / `announce_approved`), `Reminders.gs` (hourly, 22–25 h window, never twice), approval ticks watched by the edit trigger, hourly trigger in `setup()`.
+
+**Tested:** offer waited for approval → offer sent → announcement sent to 2 departments; reminder sent once, second run sent 0.
+
+**Decisions:** no PDF attachment in version 1; offer template now says the letter follows separately.
+
+**Next:** Part 8 – daily HR summary and the full test checklist.
 
 <!-- Add an entry per part:
 ## Part N – <title> – <date>

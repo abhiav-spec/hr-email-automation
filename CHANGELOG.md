@@ -2,6 +2,17 @@
 
 All notable changes to this project are listed here, newest first.
 
+## [0.8.0] – 2026-12-18
+
+### Added
+- Part 7: offer email and department announcement, each behind an HR manager approval
+- 24-hour interview reminders (hourly trigger)
+- `docs/steps/PART-7-offer-and-announcement.md`
+
+### Changed
+- Approval checkboxes restart the undo window
+- Offer template: letter is shared separately (no attachment in version 1)
+
 ## [0.7.0] – 2026-12-18
 
 ### Added

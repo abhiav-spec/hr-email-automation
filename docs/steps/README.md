@@ -11,7 +11,7 @@ One file per part. Read them in order to rebuild the project from zero, or to un
 | 4 | [PART-4-status-automation.md](PART-4-status-automation.md) | Done |
 | 5 | [PART-5-google-meet.md](PART-5-google-meet.md) | Done |
 | 6 | [PART-6-safety.md](PART-6-safety.md) | Done |
-| 7 | PART-7-offer-and-announcement.md | Not started |
+| 7 | [PART-7-offer-and-announcement.md](PART-7-offer-and-announcement.md) | Done |
 | 8 | PART-8-summary-and-testing.md | Not started |
 
 ## How each step is written
