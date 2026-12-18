@@ -11,7 +11,7 @@ Development happens first in a personal Google account with fake candidates only
 |---|---|---|
 | 1 | Sheet setup: 4 tabs, columns, dropdowns, checkboxes | Done |
 | 2 | Application intake: Google Form linked to the sheet, candidate ID | In progress (test pending) |
-| 3 | Basic email sending: template engine, placeholders, "Application received" | Not started |
+| 3 | Basic email sending: template engine, placeholders, "Application received" | Done |
 | 4 | Status automation: onEdit trigger, 10-minute undo window, timed job, candidate emails | Not started |
 | 5 | Google Meet: calendar event, Meet link, guests, reschedule, cancel | Not started |
 | 6 | Safety: duplicate check, required fields, lock, email log, failure handling | Not started |
@@ -65,6 +65,20 @@ Full step-by-step notes: [steps/PART-2-application-intake.md](steps/PART-2-appli
 - Manifest could not be shown in the editor → default permissions used in the test account (full Sheets access). Apply `src/appsscript.json` in the company account.
 
 **Next:** submit a test application, then Part 3 – basic email sending.
+
+## Part 3 – Basic email sending – 2026-12-18
+
+Full step-by-step notes: [steps/PART-3-basic-email.md](steps/PART-3-basic-email.md)
+
+**Built:**
+- `Templates.gs` (placeholders, HTML escaping, missing-value check), `Mailer.gs` (MailApp, test mode), `Log.gs` (email log, duplicate check), `Processor.gs` (`processPending`).
+- All 10 templates written in the Email templates tab; reference copy in `templates/TEMPLATES.md`.
+
+**Tested:** `processPending` sent "Application received" for ATV-001 to the test address; row marked Sent; Email log row written.
+
+**Problems and fixes:** none. New "Send email" permission granted by the developer.
+
+**Next:** Part 4 – status automation (timer, undo window, all candidate emails), starting with an end-to-end form test.
 
 <!-- Add an entry per part:
 ## Part N – <title> – <date>

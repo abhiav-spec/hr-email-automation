@@ -7,7 +7,7 @@ One file per part. Read them in order to rebuild the project from zero, or to un
 |---|---|---|
 | 1 | [PART-1-sheet-setup.md](PART-1-sheet-setup.md) | Done |
 | 2 | [PART-2-application-intake.md](PART-2-application-intake.md) | In progress (test application pending) |
-| 3 | PART-3-basic-email.md | Not started |
+| 3 | [PART-3-basic-email.md](PART-3-basic-email.md) | Done |
 | 4 | PART-4-status-automation.md | Not started |
 | 5 | PART-5-google-meet.md | Not started |
 | 6 | PART-6-safety.md | Not started |

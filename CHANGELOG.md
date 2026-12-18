@@ -2,6 +2,13 @@
 
 All notable changes to this project are listed here, newest first.
 
+## [0.4.0] – 2026-12-18
+
+### Added
+- Part 3: template engine with placeholders, MailApp mailer with test mode, email log, `processPending`
+- 10 email templates (sheet + `templates/TEMPLATES.md`)
+- `docs/steps/PART-3-basic-email.md`
+
 ## [0.3.0] – 2026-12-18
 
 ### Added
