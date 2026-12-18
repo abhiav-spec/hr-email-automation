@@ -2,6 +2,13 @@
 
 All notable changes to this project are listed here, newest first.
 
+## [0.5.0] – 2026-12-18
+
+### Added
+- Part 4: edit watcher (`onEditInstalled`), 10-minute undo window, timer running `processPending` every 10 minutes
+- Automatic emails for Rejected, On hold and Withdrawn; "No email" state for Selected statuses
+- `docs/steps/PART-4-status-automation.md`
+
 ## [0.4.0] – 2026-12-18
 
 ### Added

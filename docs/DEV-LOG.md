@@ -12,7 +12,7 @@ Development happens first in a personal Google account with fake candidates only
 | 1 | Sheet setup: 4 tabs, columns, dropdowns, checkboxes | Done |
 | 2 | Application intake: Google Form linked to the sheet, candidate ID | In progress (test pending) |
 | 3 | Basic email sending: template engine, placeholders, "Application received" | Done |
-| 4 | Status automation: onEdit trigger, 10-minute undo window, timed job, candidate emails | Not started |
+| 4 | Status automation: onEdit trigger, 10-minute undo window, timed job, candidate emails | Done |
 | 5 | Google Meet: calendar event, Meet link, guests, reschedule, cancel | Not started |
 | 6 | Safety: duplicate check, required fields, lock, email log, failure handling | Not started |
 | 7 | Offer approval, offer email, department announcement, 24-hour reminder | Not started |
@@ -79,6 +79,24 @@ Full step-by-step notes: [steps/PART-3-basic-email.md](steps/PART-3-basic-email.
 **Problems and fixes:** none. New "Send email" permission granted by the developer.
 
 **Next:** Part 4 – status automation (timer, undo window, all candidate emails), starting with an end-to-end form test.
+
+## Part 4 – Status automation – 2026-12-18
+
+Full step-by-step notes: [steps/PART-4-status-automation.md](steps/PART-4-status-automation.md)
+
+**Built:**
+- `Triggers.gs`: `onEditInstalled` stamps `status_changed_at` and queues the row when status or interview date changes.
+- `Processor.gs`: status-action table, undo window (`UNDO_MINUTES`, default 10), 5-minute run limit, "No email" state.
+- `setup()` installs an On edit trigger and a 10-minute timer for `processPending`.
+- Rejected, On hold and Withdrawn now send automatically.
+
+**Tested:** HR-style edit of ATV-002 to Rejected → queued → held during undo window → sent by the time-driven trigger with no manual run.
+
+**Problems and fixes:** typing a value into a dropdown cell in the browser did not save it; selecting from the dropdown did. No code change needed.
+
+**Open:** `UNDO_MINUTES = 2` in the test account; end-to-end form test still to run.
+
+**Next:** Part 5 – Google Meet (calendar event, Meet link, invites, reschedule, cancel).
 
 <!-- Add an entry per part:
 ## Part N – <title> – <date>
