@@ -17,12 +17,17 @@ function logSend_(entry) {
   });
 }
 
-/** True if this template was already sent successfully to this candidate. */
-function alreadySent_(candidateId, templateKey) {
+/**
+ * True if this template was already sent successfully to this candidate.
+ * For interview invites pass a marker (event ID + start time) so a
+ * rescheduled interview gets a new invite, but the same one is never sent twice.
+ */
+function alreadySent_(candidateId, templateKey, marker) {
   const rows = getRowObjects_(getSheet_(CONFIG.SHEETS.LOG));
   return rows.some(function (r) {
     return r.candidate_id === candidateId &&
       r.template_key === templateKey &&
-      r.result === 'Sent';
+      r.result === 'Sent' &&
+      (marker === undefined || r.event_id === marker);
   });
 }

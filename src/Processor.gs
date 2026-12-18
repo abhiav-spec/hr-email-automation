@@ -21,15 +21,15 @@
  */
 const STATUS_ACTIONS = {
   'Applied': { template: 'application_received' },
-  'Round 1 – Scheduled': { later: 'Part 5: needs Meet link' },
+  'Round 1 – Scheduled': { template: 'round1_invite', interviewRound: 1 },
   'Round 1 – Selected': { none: true },
-  'Round 2 – Scheduled': { later: 'Part 5: needs Meet link' },
+  'Round 2 – Scheduled': { template: 'round2_invite', interviewRound: 2 },
   'Round 2 – Selected': { none: true },
-  'Round 3 – Scheduled': { later: 'Part 5: needs Meet link' },
+  'Round 3 – Scheduled': { template: 'round3_invite', interviewRound: 3 },
   'Selected – Offer': { later: 'Part 7: needs offer approval' },
-  'Rejected': { template: 'rejection' },
+  'Rejected': { template: 'rejection', cancelInterview: true },
   'On hold': { template: 'on_hold' },
-  'Withdrawn': { template: 'withdrawal_confirmation' },
+  'Withdrawn': { template: 'withdrawal_confirmation', cancelInterview: true },
 };
 
 /** Undo window in minutes (Script Property UNDO_MINUTES, else the default). */
@@ -76,15 +76,36 @@ function processPending() {
       if (changedAt && Date.now() - changedAt < waitMs) { counts.waiting++; continue; }
 
       const templateKey = action.template;
-      if (alreadySent_(row.candidate_id, templateKey)) {
-        updateRowByHeaders_(sheet, row._row, { processing_state: CONFIG.STATE.SENT });
-        counts.skipped++;
-        continue;
-      }
 
       try {
+        // Part 5: interviews get a Calendar event with a Meet link first.
+        let marker;
+        if (action.interviewRound) {
+          checkInterviewFields_(row);
+          const ev = upsertInterviewEvent_(row, action.interviewRound);
+          updateRowByHeaders_(sheet, row._row, {
+            meet_link: ev.meetLink,
+            calendar_event_id: ev.id,
+          });
+          row.meet_link = ev.meetLink;
+          row.calendar_event_id = ev.id;
+          marker = ev.id + '|' + ev.startIso;
+        }
+        // Part 5: rejected or withdrawn candidates lose any upcoming interview.
+        if (action.cancelInterview && cancelUpcomingInterview_(row)) {
+          logSend_({ candidateId: row.candidate_id, templateKey: 'calendar_cancel',
+            result: 'Cancelled', eventId: row.calendar_event_id });
+        }
+
+        if (alreadySent_(row.candidate_id, templateKey, marker)) {
+          updateRowByHeaders_(sheet, row._row, { processing_state: CONFIG.STATE.SENT });
+          counts.skipped++;
+          continue;
+        }
+
         const to = sendCandidateEmail_(row, templateKey);
-        logSend_({ candidateId: row.candidate_id, templateKey: templateKey, to: to, result: 'Sent' });
+        logSend_({ candidateId: row.candidate_id, templateKey: templateKey, to: to, result: 'Sent',
+          eventId: marker || '' });
         updateRowByHeaders_(sheet, row._row, {
           processing_state: CONFIG.STATE.SENT,
           last_email: templateKey,
