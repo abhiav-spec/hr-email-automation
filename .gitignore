@@ -1,0 +1,14 @@
+# clasp local config (contains the script ID and personal settings)
+.clasp.json
+.clasprc.json
+
+# Secrets and real data must never be committed
+*.env
+*.csv
+credentials*.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/
