@@ -55,6 +55,19 @@ const CONFIG = {
     TEST_SUBJECT_PREFIX: '[TEST] ',
   },
 
+  // Status automation (Part 4)
+  AUTOMATION: {
+    // Minutes a status change waits before its email is sent (undo window).
+    // Override with Script Property UNDO_MINUTES (e.g. 2 while testing).
+    UNDO_MINUTES_DEFAULT: 10,
+    // How often the timer runs processPending (allowed: 1, 5, 10, 15, 30).
+    TIMER_MINUTES: 10,
+    // Editing any of these columns re-queues the row.
+    WATCHED_HEADERS: ['status', 'interview_datetime'],
+    // Stop a run after this long so it never hits Google's 6-minute limit.
+    MAX_RUN_MS: 5 * 60 * 1000,
+  },
+
   // Values written by the script
   STATUS: {
     APPLIED: 'Applied',
@@ -64,5 +77,6 @@ const CONFIG = {
     SENT: 'Sent',
     FAILED: 'Failed',
     FLAGGED: 'Flagged',
+    NO_EMAIL: 'No email',
   },
 };

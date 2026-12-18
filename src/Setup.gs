@@ -19,6 +19,13 @@ function setup() {
   installTrigger_('onFormSubmitInstalled', function (builder) {
     return builder.forSpreadsheet(ss).onFormSubmit();
   });
+  // Part 4: watch HR edits, and send waiting emails on a timer.
+  installTrigger_('onEditInstalled', function (builder) {
+    return builder.forSpreadsheet(ss).onEdit();
+  });
+  installTrigger_('processPending', function (builder) {
+    return builder.timeBased().everyMinutes(CONFIG.AUTOMATION.TIMER_MINUTES);
+  });
 
   const msg = 'Setup complete.\n\n' +
     'Form (share this link with candidates):\n' + form.getPublishedUrl() + '\n\n' +
