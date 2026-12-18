@@ -35,7 +35,7 @@ Time zone: Asia/Kolkata. The script finds columns **by header name**, so never r
 | Q | `meet_link` | Script | Protected |
 | R | `calendar_event_id` | Script | Protected |
 | S | `status_changed_at` | Script | Date-time, protected |
-| T | `processing_state` | Script | Pending / Sent / Failed / Flagged, protected |
+| T | `processing_state` | Script | Pending / Sent / Failed / Flagged / No email, protected |
 | U | `last_email` | Script | Protected |
 | V | `last_email_at` | Script | Date-time, protected |
 

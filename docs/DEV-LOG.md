@@ -10,13 +10,13 @@ Development happens first in a personal Google account with fake candidates only
 | Part | Scope | Status |
 |---|---|---|
 | 1 | Sheet setup: 4 tabs, columns, dropdowns, checkboxes | Done |
-| 2 | Application intake: Google Form linked to the sheet, candidate ID | In progress (test pending) |
+| 2 | Application intake: Google Form linked to the sheet, candidate ID | Done (form submission test pending) |
 | 3 | Basic email sending: template engine, placeholders, "Application received" | Done |
 | 4 | Status automation: onEdit trigger, 10-minute undo window, timed job, candidate emails | Done |
 | 5 | Google Meet: calendar event, Meet link, guests, reschedule, cancel | Done |
 | 6 | Safety: duplicate check, required fields, lock, email log, failure handling | Done |
 | 7 | Offer approval, offer email, department announcement, 24-hour reminder | Done |
-| 8 | Daily summary and full test checklist | Not started |
+| 8 | Daily summary and full test checklist | Done |
 
 ## Planning – 2026-12-18
 
@@ -137,6 +137,18 @@ Full step-by-step notes: [steps/PART-7-offer-and-announcement.md](steps/PART-7-o
 **Decisions:** no PDF attachment in version 1; offer template now says the letter follows separately.
 
 **Next:** Part 8 – daily HR summary and the full test checklist.
+
+## Part 8 – Daily summary and final testing – 2026-12-18
+
+Full step-by-step notes: [steps/PART-8-summary-and-testing.md](steps/PART-8-summary-and-testing.md)
+
+**Built:** `Summary.gs` (daily HR summary at 18:00 IST); `TESTING.md` (31 tests), `SETUP.md` (company install), `HR-USER-GUIDE.md`.
+
+**Tested:** summary email listed today's counts, the 3 Flagged/Failed test rows and the upcoming interview. 5 triggers, 0% errors.
+
+**Clean-up:** `UNDO_MINUTES` back to 10.
+
+**Open:** real form submission test; live-mode calendar invitations during pilot; repository visibility.
 
 <!-- Add an entry per part:
 ## Part N – <title> – <date>

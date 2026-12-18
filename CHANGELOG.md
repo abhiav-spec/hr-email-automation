@@ -2,6 +2,14 @@
 
 All notable changes to this project are listed here, newest first.
 
+## [0.9.0] – 2026-12-18
+
+Feature-complete test version (all 8 parts). 1.0.0 will be the first company (live) install.
+
+### Added
+- Part 8: daily HR summary email at 18:00 IST
+- `docs/TESTING.md`, `docs/SETUP.md`, `docs/HR-USER-GUIDE.md`, `docs/steps/PART-8-summary-and-testing.md`
+
 ## [0.8.0] – 2026-12-18
 
 ### Added

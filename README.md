@@ -42,14 +42,18 @@ No server, hosting or paid tools are needed.
 | `docs/TRD.md` | Technical design |
 | `docs/DEV-LOG.md` | Short summary of each part, problems and fixes |
 | `docs/steps/` | Detailed step-by-step notes for each part: what, how and why |
-| `docs/SETUP.md` | Install guide (added at the end of development) |
-| `docs/HR-USER-GUIDE.md` | Guide for HR users (added at the end of development) |
+| `docs/SETUP.md` | Install guide |
+| `docs/HR-USER-GUIDE.md` | Guide for HR users |
 | `docs/TESTING.md` | Test checklist and results |
-| `sheet-structure.md` | Tabs, columns and dropdown values (added in Part 1) |
+| `sheet-structure.md` | Tabs, columns and dropdown values |
 | `CHANGELOG.md` | Changes by date and version |
 
 ## Status
 
-Planning complete. Development is in progress on a personal test account with test data only, in 8 parts (see `docs/DEV-LOG.md`).
+**Version 0.9.0: feature-complete test version.** All 8 build parts are done and tested on a personal test account with fake data (see [`docs/TESTING.md`](docs/TESTING.md)).
+
+Next: install in the company account using [`docs/SETUP.md`](docs/SETUP.md), pilot with one job role, then switch test mode off.
+
+HR team: see [`docs/HR-USER-GUIDE.md`](docs/HR-USER-GUIDE.md).
 
 > Internal project. Do not commit real candidate data, passwords or API keys to this repository.

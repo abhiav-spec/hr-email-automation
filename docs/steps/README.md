@@ -6,13 +6,13 @@ One file per part. Read them in order to rebuild the project from zero, or to un
 | Part | File | Status |
 |---|---|---|
 | 1 | [PART-1-sheet-setup.md](PART-1-sheet-setup.md) | Done |
-| 2 | [PART-2-application-intake.md](PART-2-application-intake.md) | In progress (test application pending) |
+| 2 | [PART-2-application-intake.md](PART-2-application-intake.md) | Done (real form submission test pending) |
 | 3 | [PART-3-basic-email.md](PART-3-basic-email.md) | Done |
 | 4 | [PART-4-status-automation.md](PART-4-status-automation.md) | Done |
 | 5 | [PART-5-google-meet.md](PART-5-google-meet.md) | Done |
 | 6 | [PART-6-safety.md](PART-6-safety.md) | Done |
 | 7 | [PART-7-offer-and-announcement.md](PART-7-offer-and-announcement.md) | Done |
-| 8 | PART-8-summary-and-testing.md | Not started |
+| 8 | [PART-8-summary-and-testing.md](PART-8-summary-and-testing.md) | Done |
 
 ## How each step is written
 
