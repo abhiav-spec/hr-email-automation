@@ -2,6 +2,16 @@
 
 All notable changes to this project are listed here, newest first.
 
+## [0.6.0] – 2026-12-18
+
+### Added
+- Part 5: Google Calendar events with Meet links for interview rounds; reschedule moves the same event; cancel on Rejected/Withdrawn
+- Calendar advanced service and scopes in `appsscript.json`
+- `docs/steps/PART-5-google-meet.md`
+
+### Changed
+- Duplicate check for invites uses event ID + start time
+
 ## [0.5.0] – 2026-12-18
 
 ### Added

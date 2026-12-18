@@ -13,7 +13,7 @@ Development happens first in a personal Google account with fake candidates only
 | 2 | Application intake: Google Form linked to the sheet, candidate ID | In progress (test pending) |
 | 3 | Basic email sending: template engine, placeholders, "Application received" | Done |
 | 4 | Status automation: onEdit trigger, 10-minute undo window, timed job, candidate emails | Done |
-| 5 | Google Meet: calendar event, Meet link, guests, reschedule, cancel | Not started |
+| 5 | Google Meet: calendar event, Meet link, guests, reschedule, cancel | Done |
 | 6 | Safety: duplicate check, required fields, lock, email log, failure handling | Not started |
 | 7 | Offer approval, offer email, department announcement, 24-hour reminder | Not started |
 | 8 | Daily summary and full test checklist | Not started |
@@ -97,6 +97,22 @@ Full step-by-step notes: [steps/PART-4-status-automation.md](steps/PART-4-status
 **Open:** `UNDO_MINUTES = 2` in the test account; end-to-end form test still to run.
 
 **Next:** Part 5 – Google Meet (calendar event, Meet link, invites, reschedule, cancel).
+
+## Part 5 – Google Meet – 2026-12-18
+
+Full step-by-step notes: [steps/PART-5-google-meet.md](steps/PART-5-google-meet.md)
+
+**Built:**
+- `Calendar.gs`: field check, create-or-move event with Meet link, cancel upcoming event.
+- Round 1/2/3 – Scheduled now send invites with the Meet link; Rejected and Withdrawn cancel upcoming interviews.
+- Duplicate check uses event ID + start time for invites, so reschedules get a new invite.
+- Test mode creates events without guests and sends no calendar invitations.
+
+**Tested:** Round 1 scheduled → Meet link + invite; reschedule → same event and link moved, new invite.
+
+**Problems and fixes:** none in code. The Calendar advanced service and its permission were added by the developer.
+
+**Next:** Part 6 – safety tests (duplicates, missing fields, failures, cancel), then Part 7.
 
 <!-- Add an entry per part:
 ## Part N – <title> – <date>
