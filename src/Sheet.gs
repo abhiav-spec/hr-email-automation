@@ -1,0 +1,80 @@
+/**
+ * Sheet.gs
+ * Helpers for reading and writing the Google Sheet.
+ * Columns are always found by header name, never by position,
+ * so moving or adding columns does not break the script.
+ */
+
+/** Returns a tab by name, or throws a clear error if it is missing. */
+function getSheet_(name) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name);
+  if (!sheet) {
+    throw new Error('Tab "' + name + '" not found. Do not rename the tabs.');
+  }
+  return sheet;
+}
+
+/**
+ * Returns a map of header name -> column number (1-based) for a tab.
+ * Throws if any of the required headers is missing.
+ */
+function getHeaderMap_(sheet, requiredHeaders) {
+  const lastCol = sheet.getLastColumn();
+  const headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+  const map = {};
+  headers.forEach(function (h, i) {
+    const key = String(h).trim();
+    if (key) map[key] = i + 1;
+  });
+  (requiredHeaders || []).forEach(function (h) {
+    if (!map[h]) {
+      throw new Error('Header "' + h + '" is missing in tab "' + sheet.getName() +
+        '". Do not rename or delete header cells.');
+    }
+  });
+  return map;
+}
+
+/**
+ * Appends one row to a tab using an object of {header: value}.
+ * Headers not in the object are left empty.
+ */
+function appendRowByHeaders_(sheet, rowObject) {
+  const headerMap = getHeaderMap_(sheet, Object.keys(rowObject));
+  const width = sheet.getLastColumn();
+  const row = new Array(width).fill('');
+  Object.keys(rowObject).forEach(function (h) {
+    row[headerMap[h] - 1] = rowObject[h];
+  });
+  const target = sheet.getLastRow() + 1;
+  sheet.getRange(target, 1, 1, width).setValues([row]);
+  return target;
+}
+
+/** Returns all values in a column (by header), excluding the header row. */
+function getColumnValues_(sheet, header) {
+  const col = getHeaderMap_(sheet, [header])[header];
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return [];
+  return sheet.getRange(2, col, lastRow - 1, 1).getValues().map(function (r) {
+    return r[0];
+  });
+}
+
+/**
+ * Next candidate ID, e.g. ATV-003.
+ * Looks at the highest existing number, so deleted rows never cause reuse
+ * of an ID that is still in the sheet. Call inside a script lock.
+ */
+function nextCandidateId_(sheet) {
+  const prefix = CONFIG.ID_PREFIX;
+  let max = 0;
+  getColumnValues_(sheet, 'candidate_id').forEach(function (v) {
+    const s = String(v);
+    if (s.indexOf(prefix) === 0) {
+      const n = parseInt(s.slice(prefix.length), 10);
+      if (!isNaN(n) && n > max) max = n;
+    }
+  });
+  return prefix + String(max + 1).padStart(CONFIG.ID_DIGITS, '0');
+}
