@@ -68,6 +68,16 @@ const CONFIG = {
     MAX_RUN_MS: 5 * 60 * 1000,
   },
 
+  // Every header the automation needs in the Candidates tab (Part 6).
+  // processPending checks these first and raises an alert if any is missing.
+  REQUIRED_CANDIDATE_HEADERS: [
+    'candidate_id', 'name', 'email', 'role', 'status', 'interview_datetime',
+    'interview_duration_min', 'interviewer_email', 'send_email', 'department',
+    'joining_date', 'reporting_manager', 'offer_approved', 'announce_approved',
+    'meet_link', 'calendar_event_id', 'status_changed_at', 'processing_state',
+    'last_email', 'last_email_at',
+  ],
+
   // Values written by the script
   STATUS: {
     APPLIED: 'Applied',

@@ -47,6 +47,11 @@ function processPending() {
   }
   try {
     const sheet = getSheet_(CONFIG.SHEETS.CANDIDATES);
+    // A renamed or deleted header would otherwise make every row look empty
+    // and silently stop all emails. Fail loudly instead (alert below).
+    getHeaderMap_(sheet, CONFIG.REQUIRED_CANDIDATE_HEADERS);
+    getHeaderMap_(getSheet_(CONFIG.SHEETS.LOG),
+      ['timestamp', 'candidate_id', 'template_key', 'to', 'result', 'error', 'event_id']);
     const rows = getRowObjects_(sheet);
     const waitMs = undoMinutes_() * 60 * 1000;
     const counts = { sent: 0, failed: 0, waiting: 0, later: 0, noEmail: 0, skipped: 0 };
