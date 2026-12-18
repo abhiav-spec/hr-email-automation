@@ -21,7 +21,7 @@ function onFormSubmitInstalled(e) {
     const duplicate = isDuplicateApplication_(sheet, answers.email, answers.role);
     const now = new Date();
 
-    appendRowByHeaders_(sheet, {
+    const rowNumber = appendRowByHeaders_(sheet, {
       candidate_id: id,
       name: answers.name,
       email: answers.email,
@@ -38,6 +38,27 @@ function onFormSubmitInstalled(e) {
       processing_state: duplicate ? CONFIG.STATE.FLAGGED : CONFIG.STATE.PENDING,
       last_email: duplicate ? 'Duplicate application: check with HR' : '',
     });
+
+    // Send "Application received" straight away. An application is not an
+    // HR action, so it needs no undo window. If sending fails, the row stays
+    // Pending and the 10-minute timer tries again.
+    if (!duplicate) {
+      const candidate = {
+        candidate_id: id, name: answers.name, email: answers.email,
+        role: answers.role, status: CONFIG.STATUS.APPLIED,
+      };
+      try {
+        const to = sendCandidateEmail_(candidate, 'application_received');
+        logSend_({ candidateId: id, templateKey: 'application_received', to: to, result: 'Sent' });
+        updateRowByHeaders_(sheet, rowNumber, {
+          processing_state: CONFIG.STATE.SENT,
+          last_email: 'application_received',
+          last_email_at: new Date(),
+        });
+      } catch (err) {
+        Logger.log('Instant application email failed, timer will retry: ' + err);
+      }
+    }
   } finally {
     lock.releaseLock();
   }
