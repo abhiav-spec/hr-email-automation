@@ -40,7 +40,8 @@ No server, hosting or paid tools are needed.
 | `templates/` | Email templates |
 | `docs/PRD.md` | Product requirements |
 | `docs/TRD.md` | Technical design |
-| `docs/DEV-LOG.md` | What was built in each part, problems and fixes |
+| `docs/DEV-LOG.md` | Short summary of each part, problems and fixes |
+| `docs/steps/` | Detailed step-by-step notes for each part: what, how and why |
 | `docs/SETUP.md` | Install guide (added at the end of development) |
 | `docs/HR-USER-GUIDE.md` | Guide for HR users (added at the end of development) |
 | `docs/TESTING.md` | Test checklist and results |

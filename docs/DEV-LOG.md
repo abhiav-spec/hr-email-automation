@@ -10,7 +10,7 @@ Development happens first in a personal Google account with fake candidates only
 | Part | Scope | Status |
 |---|---|---|
 | 1 | Sheet setup: 4 tabs, columns, dropdowns, checkboxes | Done |
-| 2 | Application intake: Google Form linked to the sheet, candidate ID | Not started |
+| 2 | Application intake: Google Form linked to the sheet, candidate ID | In progress (test pending) |
 | 3 | Basic email sending: template engine, placeholders, "Application received" | Not started |
 | 4 | Status automation: onEdit trigger, 10-minute undo window, timed job, candidate emails | Not started |
 | 5 | Google Meet: calendar event, Meet link, guests, reschedule, cancel | Not started |
@@ -47,6 +47,24 @@ Development happens first in a personal Google account with fake candidates only
 - Protection is warning-only in the test account (single owner). In the company account, script columns will be locked to the HR mailbox.
 
 **Next:** Part 2 – application intake (Google Form linked to the sheet, candidate ID).
+
+## Part 2 – Application intake – 2026-12-18
+
+Full step-by-step notes: [steps/PART-2-application-intake.md](steps/PART-2-application-intake.md)
+
+**Built:**
+- `Config.gs`, `Sheet.gs`, `Intake.gs`, `Setup.gs`, `Menu.gs`, `appsscript.json` in `src/`.
+- Google Form "Atavishalla – Job Application" (6 questions, CV as a link, consent checkbox) created by `setup()` and linked to the sheet.
+- Installable on-form-submit trigger: each answer becomes a Candidates row with the next ATV- ID, status Applied, state Pending.
+- Duplicate applications (same email + role) are marked Flagged and get no email.
+
+**Tested:** `setup()` ran successfully; form, "Form responses 1" tab and trigger exist. Test application still to do.
+
+**Problems and fixes:**
+- The project was created standalone, not bound to the sheet → `getActiveSpreadsheet()` was null. Added `getSpreadsheet_()` with a `SPREADSHEET_ID` Script Property fallback.
+- Manifest could not be shown in the editor → default permissions used in the test account (full Sheets access). Apply `src/appsscript.json` in the company account.
+
+**Next:** submit a test application, then Part 3 – basic email sending.
 
 <!-- Add an entry per part:
 ## Part N – <title> – <date>

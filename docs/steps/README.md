@@ -1,0 +1,30 @@
+# Build steps
+
+A detailed, step-by-step record of how this project was built: **what** was done, **how**, and **why**.
+One file per part. Read them in order to rebuild the project from zero, or to understand a design choice.
+
+| Part | File | Status |
+|---|---|---|
+| 1 | [PART-1-sheet-setup.md](PART-1-sheet-setup.md) | Done |
+| 2 | [PART-2-application-intake.md](PART-2-application-intake.md) | In progress (test application pending) |
+| 3 | PART-3-basic-email.md | Not started |
+| 4 | PART-4-status-automation.md | Not started |
+| 5 | PART-5-google-meet.md | Not started |
+| 6 | PART-6-safety.md | Not started |
+| 7 | PART-7-offer-and-announcement.md | Not started |
+| 8 | PART-8-summary-and-testing.md | Not started |
+
+## How each step is written
+
+Every step has the same three parts:
+
+- **What:** the change made
+- **How:** the exact tool, menu or code used
+- **Why:** the reason for the choice, including alternatives that were rejected
+
+Problems hit during a step are recorded under that step, with the fix.
+
+## Privacy rule for these notes
+
+These notes never contain real email addresses, spreadsheet or form IDs, passwords or candidate data.
+Placeholders are used instead, such as `<TEST_SHEET_ID>` and `<your-gmail>`.

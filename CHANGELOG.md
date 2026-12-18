@@ -2,6 +2,15 @@
 
 All notable changes to this project are listed here, newest first.
 
+## [0.3.0] – 2026-12-18
+
+### Added
+- Part 2: Google Form for applications, intake trigger, candidate ID generation, duplicate check
+- `docs/steps/`: detailed step-by-step build notes (what, how, why) for Parts 1 and 2
+
+### Fixed
+- Script works when standalone: opens the sheet by `SPREADSHEET_ID` Script Property
+
 ## [0.2.0] – 2026-12-18
 
 ### Added
