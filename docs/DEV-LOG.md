@@ -175,7 +175,11 @@ Full step-by-step notes: [steps/PART-8-summary-and-testing.md](steps/PART-8-summ
 
 **Who did what:** HR signed in, approved Google and Zoho permissions, and pasted the Zoho keys; everything else was scripted.
 
-**Next:** end-to-end test in test mode, then `TEST_MODE = false`.
+**Tested (test mode):** form submission → row ATV-001 → "Application received" sent through Zoho in 8 seconds.
+
+**Live:** `TEST_MODE = false` on 2026-12-19 20:00 IST. Emails now go to real candidates and interviewers from the careers mailbox.
+
+**Next:** Round 1 test with an interviewer; switch off the personal test system's timers.
 
 <!-- Add an entry per part:
 ## Part N – <title> – <date>
