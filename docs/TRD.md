@@ -2,7 +2,7 @@
 
 Dec 18, 2026 · @Abhinav
 
-This document describes how the system in the PRD will be built: a Google Apps Script bound to the HR Google Sheet, using Gmail, Google Calendar and Google Meet inside Atavishalla’s Google Workspace.
+This document describes how the system in the PRD will be built: a Google Apps Script bound to the HR Google Sheet, using Gmail, Google Calendar and Google Meet inside Atavishaala’s Google Workspace.
 
 ## Why Google Apps Script
 
@@ -10,7 +10,7 @@ Apps Script is chosen because it is free, needs no server, and runs inside the G
 
 - **No cost.** Included with Google Workspace; no hosting, licences or paid connectors.
 - **No infrastructure.** Google runs the code and the schedule 24/7; nothing to host, patch or monitor at server level.
-- **Data stays inside the company.** Candidate data never leaves Atavishalla’s Google account, which simplifies IT and privacy approval.
+- **Data stays inside the company.** Candidate data never leaves Atavishaala’s Google account, which simplifies IT and privacy approval.
 - **Native access to every service needed.** Sheets, Gmail, Calendar, Meet and Drive are built-in services, so no OAuth client or Google Cloud project has to be set up.
 - **Simple for HR.** HR keeps working in a Google Sheet they already know.
 - **Fast to build.** Plain JavaScript in a browser editor; about 2 working days of coding.
@@ -26,7 +26,7 @@ If volume or features outgrow Apps Script (thousands of applications a month, a 
 
 ## Architecture
 
-Everything runs inside Atavishalla’s Google Workspace: the sheet holds the data, and one script bound to it reads changes and calls Gmail, Calendar and Drive.
+Everything runs inside Atavishaala’s Google Workspace: the sheet holds the data, and one script bound to it reads changes and calls Gmail, Calendar and Drive.
 
 *Diagram: One Apps Script bound to the sheet drives every Google service (architecture · one bound script, five Google services)*
 
@@ -143,7 +143,7 @@ Meet links come from the Calendar API: the script creates an event on the HR cal
 
 Emails are built from the Email templates tab at send time, so HR’s wording changes take effect on the next email without a code change.
 
-- **Sending:** `MailApp.sendEmail({to, subject, htmlBody, name: 'Atavishalla HR', replyTo, attachments})`. The script runs as the HR mailbox, so emails come from that address.
+- **Sending:** `MailApp.sendEmail({to, subject, htmlBody, name: 'Atavishaala HR', replyTo, attachments})`. The script runs as the HR mailbox, so emails come from that address.
 - **Why `MailApp`, not `GmailApp`:** `MailApp` only needs permission to send mail, while `GmailApp` asks for full access to the mailbox.
 - **Placeholders:** `{Name}`, `{Role}`, `{Round}`, `{InterviewDate}`, `{InterviewTime}`, `{Duration}`, `{MeetLink}`, `{JoiningDate}`, `{Department}`, `{ReportingManager}`, `{HRContact}`.
 - **Unknown or empty placeholder:** the email is not sent; the row is Flagged with the field name.
@@ -249,7 +249,7 @@ Deployment means authorising the script once and turning on its triggers; there 
 
 These need answers from IT or HR before coding starts.
 
-- [ ] Is Atavishalla on Google Workspace? If not, free-account limits apply (100 emails a day, 60-minute group Meet calls).
+- [ ] Is Atavishaala on Google Workspace? If not, free-account limits apply (100 emails a day, 60-minute group Meet calls).
 - [ ] Does Workspace admin policy allow Apps Script and the Calendar Advanced Service for the HR mailbox?
 - [ ] Will applications come through a Google Form, or does the existing website form need to post into the sheet?
 - [ ] Are department mailing lists available as Google Groups, or one all-staff list?

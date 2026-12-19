@@ -91,7 +91,7 @@
 ## Step 10 – Run setup again
 
 - **Result:** "Setup complete". The script:
-  - created the form **Atavishalla – Job Application** with all 6 questions
+  - created the form **Atavishaala – Job Application** with all 6 questions
   - linked it to the sheet; Google added a **Form responses 1** tab
   - installed the **on form submit** trigger for `onFormSubmitInstalled`
   - saved the form ID in Script Properties

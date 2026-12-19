@@ -75,7 +75,7 @@
 - The **time-driven trigger** ran `processPending` at 10:09:24 on its own (Apps Script → Executions shows type "Time-Driven"), about 2 minutes after the change.
 - **ATV-002:** state **Sent**, `last_email` = rejection, `last_email_at` = 10:09.
 - **Email log:** new row, ATV-002, `rejection`, result **Sent**, to the test address.
-- **Inbox:** "[TEST] Your application for HR Executive at Atavishalla".
+- **Inbox:** "[TEST] Your application for HR Executive at Atavishaala".
 - **Conclusion:** the full cycle works with no one pressing Run: HR edits the status → row queued → undo window → timer sends → row and log updated.
 
 ## Execution history from the test

@@ -54,7 +54,7 @@ Full step-by-step notes: [steps/PART-2-application-intake.md](steps/PART-2-appli
 
 **Built:**
 - `Config.gs`, `Sheet.gs`, `Intake.gs`, `Setup.gs`, `Menu.gs`, `appsscript.json` in `src/`.
-- Google Form "Atavishalla – Job Application" (6 questions, CV as a link, consent checkbox) created by `setup()` and linked to the sheet.
+- Google Form "Atavishaala – Job Application" (6 questions, CV as a link, consent checkbox) created by `setup()` and linked to the sheet.
 - Installable on-form-submit trigger: each answer becomes a Candidates row with the next ATV- ID, status Applied, state Pending.
 - Duplicate applications (same email + role) are marked Flagged and get no email.
 

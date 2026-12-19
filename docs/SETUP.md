@@ -1,11 +1,11 @@
 # Setup guide – installing in the company Google account
 
-This guide installs the automation in Atavishalla's Google Workspace. It takes about 30 minutes plus testing.
+This guide installs the automation in Atavishaala's Google Workspace. It takes about 30 minutes plus testing.
 No passwords are shared: the HR mailbox owner signs in and clicks **Allow** once.
 
 ## Before you start (ask IT)
 
-- [ ] A dedicated HR mailbox, for example `careers@atavishalla.com`
+- [ ] A dedicated HR mailbox, for example `careers@atavishaala.com`
 - [ ] Apps Script allowed for that account (Workspace admin console)
 - [ ] Google Calendar and Google Meet enabled for that account
 - [ ] A Google Group (mailing list) for each department, or one all-staff list
@@ -34,12 +34,36 @@ No passwords are shared: the HR mailbox owner signs in and clicks **Allow** once
 
 | Property | Value | Notes |
 |---|---|---|
-| `HR_CONTACT_EMAIL` | e.g. `careers@atavishalla.com` | Shown in emails, Reply-To, daily summary goes here |
+| `HR_CONTACT_EMAIL` | e.g. `careers@atavishaala.com` | Shown in emails, Reply-To, daily summary goes here |
 | `TEST_EMAIL` | an HR team member's address | Receives every email while test mode is on |
 | `TEST_MODE` | leave **unset** at first | Test mode is on by default |
 | `UNDO_MINUTES` | leave **unset** | Default 2 minutes (undo window) |
 
 Do **not** copy `SPREADSHEET_ID` or `FORM_ID` from the test account.
+
+## 3b. Send from Zoho Mail (company mailbox)
+
+The company mailbox is on Zoho Mail, so emails are sent from it through the Zoho Mail API. The Google account only runs the sheet, script and Meet links.
+
+1. Sign in to the Zoho mailbox (for example `careers@atavishaala.com`) and open the **Zoho API Console**: `https://api-console.zoho.in` (India data centre) or `https://api-console.zoho.com` (US).
+2. **Add Client → Self Client → Create.** Open the **Client Secret** tab.
+3. In Apps Script → Project Settings → Script Properties, the mailbox owner adds (never in chat or GitHub):
+
+| Property | Value |
+|---|---|
+| `MAIL_PROVIDER` | `zoho` |
+| `ZOHO_DC` | `in` or `com` (as in the Zoho Mail address bar) |
+| `ZOHO_FROM` | the mailbox, e.g. `careers@atavishaala.com` |
+| `ZOHO_CLIENT_ID` | Client ID from the Self Client |
+| `ZOHO_CLIENT_SECRET` | Client Secret from the Self Client |
+| `ADMIN_EMAIL` | who gets error alerts (optional) |
+| `HR_CONTACT_EMAIL` | address shown in emails and that gets the daily summary, e.g. `careers@atavishaala.com` |
+
+4. In the Self Client, open **Generate Code**: scope `ZohoMail.messages.CREATE,ZohoMail.accounts.READ`, duration **10 minutes**, any description → **Create**. Add the code as Script Property `ZOHO_GRANT_CODE`.
+5. Straight away, run **`zohoConnect`** in the editor (approve the new "connect to an external service" permission). It saves `ZOHO_REFRESH_TOKEN` and `ZOHO_ACCOUNT_ID` and deletes the code.
+6. Run **`zohoTestSend`**: a test email should arrive from the Zoho mailbox, and appear in its Sent folder.
+
+To go back to Gmail at any time, set `MAIL_PROVIDER` to `gmail` (or delete it).
 
 ## 4. Run setup
 

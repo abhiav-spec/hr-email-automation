@@ -36,7 +36,7 @@
 
 ## Step 3 – Write the mailer
 
-- **What:** `Mailer.gs` sends with `MailApp.sendEmail` using sender name **Atavishalla HR**, an HTML body, a plain-text copy, and Reply-To set to the HR contact.
+- **What:** `Mailer.gs` sends with `MailApp.sendEmail` using sender name **Atavishaala HR**, an HTML body, a plain-text copy, and Reply-To set to the HR contact.
 - **Why `MailApp`, not `GmailApp`:** `MailApp` only asks for permission to *send* email. `GmailApp` asks to read and delete all mail, which is more access than the project needs.
 - **Why a plain-text copy:** some email apps and spam filters prefer it; it is built automatically from the HTML.
 - **Quota check:** before each send, `MailApp.getRemainingDailyQuota()` is checked so the script fails clearly instead of half-sending.
@@ -84,7 +84,7 @@
 
 - **Candidates, ATV-001:** `processing_state` = Sent, `last_email` = application_received, `last_email_at` filled.
 - **Email log:** one row, result **Sent**, to the test address.
-- **Inbox:** "[TEST] We received your application for Software Developer at Atavishalla", with the test-mode note at the top.
+- **Inbox:** "[TEST] We received your application for Software Developer at Atavishaala", with the test-mode note at the top.
 
 ---
 

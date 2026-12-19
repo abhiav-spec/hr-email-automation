@@ -57,7 +57,7 @@
   - `calendar_event_id` filled
   - state **Sent**, `last_email` = round1_invite
   - Email log: round1_invite **Sent**, marker `<event id>|2026-12-19T05:30:00.000Z` (11:00 IST)
-  - Inbox: "[TEST] Round 1 interview for Software Developer at Atavishalla" with the Meet link
+  - Inbox: "[TEST] Round 1 interview for Software Developer at Atavishaala" with the Meet link
   - Google Calendar: event "Round 1 interview – Test Candidate One – Software Developer" on 19 Dec
 
 ## Step 8 – Test: reschedule

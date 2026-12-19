@@ -1,11 +1,11 @@
 # PRD: HR recruitment email automation
 
-Atavishalla · HR department · Dec 15, 2026 · Prepared by @Abhinav\
+Atavishaala · HR department · Dec 15, 2026 · Prepared by @Abhinav\
 used by internal team only&#32;
 
 ## Overview
 
-Atavishalla will automate candidate emails during hiring: HR updates a candidate’s status in a Google Sheet, and the matching email goes out automatically from the company HR mailbox.
+Atavishaala will automate candidate emails during hiring: HR updates a candidate’s status in a Google Sheet, and the matching email goes out automatically from the company HR mailbox.
 
 **Problem today.** HR writes and sends every candidate email by hand: application acknowledgements, interview invites for each round, rejections and offers. This takes time, replies are slow or inconsistent, and some candidates never hear back.
 
@@ -113,7 +113,7 @@ The workbook has four tabs: **Candidates**, **Email templates**, **Departments**
 | Status | Round 1 – Scheduled | HR (dropdown) |
 | Interview date and time | 22 Dec, 11:00 AM | HR |
 | Interview duration | 30 / 45 / 60 minutes | HR (dropdown) |
-| Interviewer email | teamlead@atavishalla.com | HR |
+| Interviewer email | teamlead@atavishaala.com | HR |
 | Meet link | meet.google.com/abc-defg-hij | Automatic |
 | Calendar event ID | System value | Automatic |
 | Department | Engineering | HR (dropdown, from Departments tab) |
@@ -160,11 +160,11 @@ Version 1 needs ten templates, one per status plus a reminder; HR approves the f
 | (any scheduled round) | Interview reminder | Candidate | Sent 24 hours before, repeats date, time, Meet link |
 | Withdrawn | Withdrawal confirmation | Candidate | Confirms the candidate’s withdrawal |
 
-All emails come from the HR mailbox, carry the Atavishalla signature, and include an HR contact for questions.
+All emails come from the HR mailbox, carry the Atavishaala signature, and include an HR contact for questions.
 
 ## Non-functional requirements
 
-Candidate data stays inside Atavishalla’s Google Workspace, and only the HR team can see it.
+Candidate data stays inside Atavishaala’s Google Workspace, and only the HR team can see it.
 
 - **Security.** The sheet and script are owned by the HR mailbox or a company shared drive, never a personal account. The HR mailbox uses 2-step verification.
 - **Privacy.** Candidate personal data is handled in line with India’s Digital Personal Data Protection (DPDP) Act. The careers form states how data is used. Rejected candidates’ data is deleted after a retention period HR sets.
@@ -180,7 +180,7 @@ No passwords are shared: the HR mailbox owner grants access once through Google�
 
 **Requested from IT**
 
-- [ ] Create a dedicated HR mailbox, for example careers@atavishalla.com
+- [ ] Create a dedicated HR mailbox, for example careers@atavishaala.com
 - [ ] Allow Google Apps Script for this account in the Workspace admin console
 - [ ] Make sure Google Calendar and Google Meet are enabled for the HR mailbox
 - [ ] Provide a mailing list (Google Group) for each department, or one all-staff list, that the HR mailbox may send to
@@ -237,7 +237,7 @@ Development starts once the questions below are answered and the approvers sign 
 **Open questions**
 
 - [ ] Does the careers page already have a form, and where do submissions go today?
-- [ ] Does Atavishalla use Google Workspace for company email?
+- [ ] Does Atavishaala use Google Workspace for company email?
 - [ ] How many applications and interviews happen per month?
 - [ ] Which email address should candidates see as the sender?
 - [ ] How many interview rounds does each role have? Does it vary by role?

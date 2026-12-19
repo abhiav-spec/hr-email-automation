@@ -68,7 +68,7 @@ svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W
        '<filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="6"/></filter></defs>',
        f'<rect width="{W}" height="{H}" fill="#FBFAF7"/>',
        '<text x="48" y="62" font-size="30" font-weight="700" fill="#1F2933">HR recruitment email automation: process map</text>',
-       '<text x="48" y="94" font-size="16" fill="#52606D">Atavishalla · Google Sheets + Apps Script · HR changes a status, the right emails go out by themselves</text>']
+       '<text x="48" y="94" font-size="16" fill="#52606D">Atavishaala · Google Sheets + Apps Script · HR changes a status, the right emails go out by themselves</text>']
 
 # ground slab
 gx0, gy0, gx1, gy1 = -0.6 * S, -2.2 * S, 8.9 * S, 2.5 * S

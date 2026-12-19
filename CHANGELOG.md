@@ -2,6 +2,16 @@
 
 All notable changes to this project are listed here, newest first.
 
+## [0.10.0] – 2026-12-19
+
+### Added
+- Zoho Mail sending (`ZohoMail.gs`): with Script Property `MAIL_PROVIDER = zoho`, every email is sent from the company Zoho mailbox through the Zoho Mail API. One-time `zohoConnect()` and `zohoTestSend()` helpers; setup in `docs/SETUP.md` section 3b
+- `ADMIN_EMAIL` Script Property for error alerts (alerts always use Gmail, so they still arrive if Zoho fails)
+- Manifest scope `script.external_request` (needed to call the Zoho API)
+
+### Changed
+- Company name corrected to **Atavishaala** everywhere (emails, form, docs, process map)
+
 ## [0.9.2] – 2026-12-18
 
 ### Added

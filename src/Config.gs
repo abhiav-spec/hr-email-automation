@@ -21,14 +21,14 @@ const CONFIG = {
 
   // Google Form settings (Part 2)
   FORM: {
-    TITLE: 'Atavishalla – Job Application',
+    TITLE: 'Atavishaala – Job Application',
     DESCRIPTION:
-      'Thank you for your interest in joining Atavishalla. ' +
+      'Thank you for your interest in joining Atavishaala. ' +
       'Please fill in your details and share a link to your CV. ' +
       'Our HR team will review your application and contact you by email.',
     ROLES: ['Software Developer', 'HR Executive', 'Other'],
     CONSENT_TEXT:
-      'I agree that Atavishalla may store and use the details I have shared ' +
+      'I agree that Atavishaala may store and use the details I have shared ' +
       'for this hiring process.',
     // Script Property key where the form ID is saved after setup
     PROPERTY_KEY: 'FORM_ID',
@@ -46,8 +46,8 @@ const CONFIG = {
 
   // Email settings (Part 3)
   EMAIL: {
-    SENDER_NAME: 'Atavishalla HR',
-    COMPANY_NAME: 'Atavishalla',
+    SENDER_NAME: 'Atavishaala HR',
+    COMPANY_NAME: 'Atavishaala',
     // Test mode: every email goes to the TEST_EMAIL Script Property (or the
     // script owner's address) and gets "[TEST]" in the subject.
     // Change only through the Script Property TEST_MODE = false.
