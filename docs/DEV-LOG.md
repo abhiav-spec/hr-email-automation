@@ -163,6 +163,20 @@ Full step-by-step notes: [steps/PART-8-summary-and-testing.md](steps/PART-8-summ
 
 **Next:** team testing in the personal account, then company install (SETUP.md).
 
+## Company install (Zoho Mail) – 2026-12-19
+
+**Done:**
+- Company Google account created by HR (owns the sheet, script, form and Meet links).
+- Tested sheet copied into it; test data and personal test addresses removed; sheet renamed "Atavishaala – HR Recruitment".
+- New Apps Script project "Atavishaala HR Email Automation": v0.10.0 code, manifest (Calendar service, external-request scope), 5 triggers.
+- `setup()` reused the form that came with the copied sheet and corrected its name to Atavishaala.
+- Zoho Mail (India data centre) connected through a Self Client; `zohoConnect` saved the refresh token and account ID; `zohoTestSend` delivered from the careers mailbox.
+- `MAIL_PROVIDER = zoho`; `TEST_MODE = true` (all emails go to the careers mailbox until the pilot check).
+
+**Who did what:** HR signed in, approved Google and Zoho permissions, and pasted the Zoho keys; everything else was scripted.
+
+**Next:** end-to-end test in test mode, then `TEST_MODE = false`.
+
 <!-- Add an entry per part:
 ## Part N – <title> – <date>
 **Built:**
