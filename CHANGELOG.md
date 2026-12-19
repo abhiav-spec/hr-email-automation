@@ -5,6 +5,7 @@ All notable changes to this project are listed here, newest first.
 ## [0.9.2] – 2026-12-18
 
 ### Added
+- 3D (isometric) process map: `docs/process-map-3d.svg` + PNG, shown in the README; generator `tools/make_process_map.py`
 - Separate interviewer email (`interviewer_brief`): candidate name, ID, email, phone, CV link, round, date, time, duration and Meet link. Sent with every Round 1/2/3 invite and again after a reschedule. A failure is logged and reported to the admin without blocking the candidate's email.
 
 ### Changed

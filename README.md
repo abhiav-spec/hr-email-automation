@@ -10,6 +10,12 @@ HR updates a candidate's status in the sheet, and the system:
 - sends a formal new-joiner announcement to every department after final selection (with HR manager approval)
 - logs every email and alerts HR about failures
 
+## Process map
+
+![3D process map of the HR email automation](docs/process-map-3d.svg)
+
+A PNG copy is in [`docs/process-map-3d.png`](docs/process-map-3d.png). To change the map, edit and run `python3 tools/make_process_map.py docs/process-map-3d.svg`.
+
 ## How it works
 
 ```
