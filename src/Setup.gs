@@ -61,6 +61,16 @@ function getOrCreateForm_(ss) {
     }
   }
 
+  // A copied sheet brings a copy of its form with it. Reuse that form
+  // (refreshing its title and texts) instead of creating a second one.
+  const linkedUrl = ss.getFormUrl();
+  if (linkedUrl) {
+    const linked = FormApp.openByUrl(linkedUrl);
+    refreshFormTexts_(linked);
+    props.setProperty(CONFIG.FORM.PROPERTY_KEY, linked.getId());
+    return linked;
+  }
+
   const f = CONFIG.FORM;
   const q = CONFIG.QUESTIONS;
   const form = FormApp.create(f.TITLE)
@@ -103,6 +113,21 @@ function getOrCreateForm_(ss) {
 
   props.setProperty(CONFIG.FORM.PROPERTY_KEY, form.getId());
   return form;
+}
+
+/** Applies the current CONFIG title, description, roles and consent text to an existing form. */
+function refreshFormTexts_(form) {
+  const f = CONFIG.FORM;
+  const q = CONFIG.QUESTIONS;
+  form.setTitle(f.TITLE).setDescription(f.DESCRIPTION);
+  form.getItems().forEach(function (item) {
+    if (item.getTitle() === q.ROLE && item.getType() === FormApp.ItemType.LIST) {
+      item.asListItem().setChoiceValues(f.ROLES);
+    }
+    if (item.getTitle() === q.CONSENT && item.getType() === FormApp.ItemType.CHECKBOX) {
+      item.asCheckboxItem().setChoiceValues([f.CONSENT_TEXT]);
+    }
+  });
 }
 
 /** Deletes every trigger for a handler. */

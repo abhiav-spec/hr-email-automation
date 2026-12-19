@@ -7,6 +7,7 @@ All notable changes to this project are listed here, newest first.
 ### Added
 - Zoho Mail sending (`ZohoMail.gs`): with Script Property `MAIL_PROVIDER = zoho`, every email is sent from the company Zoho mailbox through the Zoho Mail API. One-time `zohoConnect()` and `zohoTestSend()` helpers; setup in `docs/SETUP.md` section 3b
 - `ADMIN_EMAIL` Script Property for error alerts (alerts always use Gmail, so they still arrive if Zoho fails)
+- `setup()` reuses the form that comes with a copied sheet (and refreshes its title, roles and consent text) instead of creating a second form
 - Manifest scope `script.external_request` (needed to call the Zoho API)
 
 ### Changed
