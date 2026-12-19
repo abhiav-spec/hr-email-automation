@@ -56,7 +56,7 @@ No server, hosting or paid tools are needed.
 
 ## Status
 
-**Version 0.9.2: in team testing.** All 8 build parts are done and tested on a personal test account (see [`docs/TESTING.md`](docs/TESTING.md)). Since 0.9.0: instant application email, emails 2 to 7 minutes after a status change, and a separate interviewer email (see [`CHANGELOG.md`](CHANGELOG.md)).
+**Version 0.10.1: live in the company account.** Emails are sent from the company Zoho mailbox. Applicants get their email instantly; status emails go out 2 to 3 minutes after HR's change; interviewers get their own email (see [`CHANGELOG.md`](CHANGELOG.md) and [`docs/TESTING.md`](docs/TESTING.md)).
 
 Next: install in the company account using [`docs/SETUP.md`](docs/SETUP.md), pilot with one job role, then switch test mode off.
 
