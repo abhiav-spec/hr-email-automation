@@ -37,7 +37,7 @@ No passwords are shared: the HR mailbox owner signs in and clicks **Allow** once
 | `HR_CONTACT_EMAIL` | e.g. `careers@atavishalla.com` | Shown in emails, Reply-To, daily summary goes here |
 | `TEST_EMAIL` | an HR team member's address | Receives every email while test mode is on |
 | `TEST_MODE` | leave **unset** at first | Test mode is on by default |
-| `UNDO_MINUTES` | leave **unset** | Default 10 minutes |
+| `UNDO_MINUTES` | leave **unset** | Default 2 minutes (undo window) |
 
 Do **not** copy `SPREADSHEET_ID` or `FORM_ID` from the test account.
 
@@ -46,7 +46,7 @@ Do **not** copy `SPREADSHEET_ID` or `FORM_ID` from the test account.
 1. Select `setup` → **Run**.
 2. **Review permissions** → choose the HR mailbox → **Allow**. The permissions are: Sheets, Forms, send email, Calendar events, run triggers, see your email address.
 3. The setup message shows the **application form link**. Put this link on the careers page.
-4. Check **Triggers**: 5 triggers (processPending every 10 minutes, sendReminders hourly, dailySummary daily ~6 PM, On edit, On form submit).
+4. Check **Triggers**: 5 triggers (processPending every 5 minutes, sendReminders hourly, dailySummary daily ~6 PM, On edit, On form submit).
 
 ## 5. Test in test mode (all emails go to `TEST_EMAIL`)
 

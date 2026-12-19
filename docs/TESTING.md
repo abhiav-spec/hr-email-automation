@@ -68,10 +68,20 @@ Legend: ✅ passed · ⚠️ passed after a fix · ⏳ not run yet
 | # | Test | Expected | Result |
 |---|---|---|---|
 | 30 | Run `dailySummary` | One email: today's counts, rows needing attention, waiting approvals, interviews in next 2 days | ✅ (found the 3 Flagged/Failed test rows) |
-| 31 | Triggers | 5 triggers, no errors | ✅ processPending (10 min), sendReminders (hourly), dailySummary (18:00 IST), On edit, On form submit |
+| 31 | Triggers | 5 triggers, no errors | ✅ processPending (5 min), sendReminders (hourly), dailySummary (18:00 IST), On edit, On form submit |
+
+## Added after manual testing (v0.9.1 – v0.9.2)
+
+| # | Test | Expected | Result |
+|---|---|---|---|
+| 32 | Submit the form (live mode) | "Application received" arrives instantly at the candidate's own address | ✅ |
+| 33 | New applicant when the sheet has empty checkbox rows | Row added at the next free row, not row 501 | ✅ |
+| 34 | Status change → email time | Sent 2 to 7 minutes after the change (2-min undo, 5-min timer) | ✅ timer running, 0% errors |
+| 35 | Round 1 – Scheduled with an interviewer | Candidate gets the invite; interviewer gets a separate "Interview assigned" email with candidate details, CV, round, time and Meet link | ⏳ team testing |
+| 36 | Calendar invitation text | Shows role, company and HR contact only (no candidate ID or interviewer email) | ⏳ team testing |
 
 ## Before going live (company account)
 
 - [ ] Run test 3 and 4 (form submission)
 - [ ] Live-mode check: calendar invitations reach candidate and interviewer (pilot, with HR's own addresses)
-- [ ] Confirm `UNDO_MINUTES` is not set (or is 10) and `TEST_MODE` is switched off only after the pilot check
+- [ ] Confirm `UNDO_MINUTES` is not set (or is 2) and `TEST_MODE` is switched off only after the pilot check

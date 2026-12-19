@@ -108,14 +108,14 @@ An edit only marks a row as pending; a separate timed job sends, so HR always ge
 | --- | --- | --- | --- |
 | `onFormSubmitInstalled` | Installable, form submit | On each application | Adds row, assigns `candidate_id`, sets status Applied and pending |
 | `onEditInstalled` | Installable, on edit | On each HR edit | If `status` or interview time changed: stamp `status_changed_at`, set `processing_state` = Pending |
-| `processQueue` | Time-driven | Every 10 minutes | Processes due rows (steps below) |
+| `processQueue` | Time-driven | Every 5 minutes (10 in the first plan) | Processes due rows (steps below) |
 | `sendReminders` | Time-driven | Every hour | Reminder for interviews starting in 23–24 hours |
 | `dailySummary` | Time-driven | Daily, 6 PM IST | Email to HR: sent, failed and flagged rows |
 
 **What `processQueue` does on each run**
 
 1. Takes the script lock; if another run holds it, exits.
-2. Selects rows where `processing_state` = Pending and `status_changed_at` is at least 10 minutes old.
+2. Selects rows where `processing_state` = Pending and `status_changed_at` is at least 2 minutes old (`UNDO_MINUTES`).
 3. Skips rows where `send_email` is not ticked.
 4. Looks up the action for the status (`Rules.gs`).
 5. Checks approval gates: offer needs `offer_approved`; announcement needs `announce_approved`.

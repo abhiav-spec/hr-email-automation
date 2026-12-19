@@ -50,7 +50,7 @@ No server, hosting or paid tools are needed.
 
 ## Status
 
-**Version 0.9.0: feature-complete test version.** All 8 build parts are done and tested on a personal test account with fake data (see [`docs/TESTING.md`](docs/TESTING.md)).
+**Version 0.9.2: in team testing.** All 8 build parts are done and tested on a personal test account (see [`docs/TESTING.md`](docs/TESTING.md)). Since 0.9.0: instant application email, emails 2 to 7 minutes after a status change, and a separate interviewer email (see [`CHANGELOG.md`](CHANGELOG.md)).
 
 Next: install in the company account using [`docs/SETUP.md`](docs/SETUP.md), pilot with one job role, then switch test mode off.
 

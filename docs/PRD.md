@@ -87,7 +87,7 @@ A candidate moves through up to three rounds; at each one HR marks them selected
 Behind every arrow, the system runs the same steps:
 
 1. HR changes the candidate’s status, adds the interview date, time and interviewer, and ticks “Send email?”.
-2. The script waits 10 minutes, so HR can undo a mistake.
+2. The script waits 2 minutes, so HR can undo a mistake (10 in the first plan; shortened after testing, v0.9.1).
 3. It checks required fields and the log, so nothing incomplete or duplicate goes out.
 4. For an interview round, it creates a Google Calendar event with a Meet link and invites the candidate and interviewer.
 5. It fills the template with the candidate’s details and the Meet link, and sends it from the HR mailbox.
@@ -132,7 +132,7 @@ The workbook has four tabs: **Candidates**, **Email templates**, **Departments**
 4. **FR-4 Fill placeholders.** Templates use {Name}, {Role}, {InterviewDate}, {MeetLink} and similar fields from the row.
 5. **FR-5 Required fields check.** An interview invite is not sent if date, time or interviewer email is empty; the row is flagged instead.
 6. **FR-6 No duplicates.** The same template is never sent twice to the same candidate for the same status.
-7. **FR-7 Undo window.** Emails wait 10 minutes before sending, so HR can correct a wrong status.
+7. **FR-7 Undo window.** Emails wait 2 minutes before sending, so HR can correct a wrong status.
 8. **FR-8 Interview reminder.** A reminder with the same Meet link goes out 24 hours before the interview.
 9. **FR-9 Email log.** Every send writes candidate ID, email, template, time and result to the Email log tab.
 10. **FR-10 Failure alert.** If sending fails, the row is marked “Failed” and HR gets a summary email.
@@ -170,7 +170,7 @@ Candidate data stays inside Atavishalla’s Google Workspace, and only the HR te
 - **Privacy.** Candidate personal data is handled in line with India’s Digital Personal Data Protection (DPDP) Act. The careers form states how data is used. Rejected candidates’ data is deleted after a retention period HR sets.
 - **Access control.** Sheet access is limited to named HR staff. No public or “anyone with the link” sharing.
 - **Sending limits.** Google Workspace accounts can send about 1,500 script emails per day; this is enough for normal hiring volumes.
-- **Reliability.** The script checks for changes every 5–10 minutes. Failed sends are retried once and then flagged.
+- **Reliability.** The script checks for changes every 5 minutes. Failed sends are retried once and then flagged.
 - **Maintainability.** Templates and statuses are edited in the sheet, so routine changes need no developer.
 - **Cost.** No extra software cost if the company already uses Google Workspace.
 

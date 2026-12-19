@@ -150,6 +150,19 @@ Full step-by-step notes: [steps/PART-8-summary-and-testing.md](steps/PART-8-summ
 
 **Open:** real form submission test; live-mode calendar invitations during pilot; repository visibility.
 
+## Manual testing and fixes – 2026-12-18
+
+**Found by manual testing:**
+- New form rows were added at row 501, below empty checkbox rows → `appendRowByHeaders_` now uses the last row with data in column A.
+- Applicants waited up to 20 minutes for "Application received" → now sent instantly by the form trigger.
+- HR emails took 10 to 20 minutes → undo window 2 minutes and timer every 5 minutes (2 to 7 minutes in total).
+- Candidate and interviewer received the same Google Calendar text, and the interviewer had no briefing → new `interviewer_brief` email; calendar text made neutral.
+- Typing into `processing_state` or entering a date without a time stops or misplaces an email → covered in the HR user guide (grey columns, always add a time).
+
+**Tested:** live mode, real addresses: instant application email, Round 1 invite with Meet link, 5-minute timer with 0% errors. Test data cleared afterwards.
+
+**Next:** team testing in the personal account, then company install (SETUP.md).
+
 <!-- Add an entry per part:
 ## Part N – <title> – <date>
 **Built:**
