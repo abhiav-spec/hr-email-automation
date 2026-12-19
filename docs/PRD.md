@@ -170,7 +170,7 @@ Candidate data stays inside Atavishaala’s Google Workspace, and only the HR te
 - **Privacy.** Candidate personal data is handled in line with India’s Digital Personal Data Protection (DPDP) Act. The careers form states how data is used. Rejected candidates’ data is deleted after a retention period HR sets.
 - **Access control.** Sheet access is limited to named HR staff. No public or “anyone with the link” sharing.
 - **Sending limits.** Google Workspace accounts can send about 1,500 script emails per day; this is enough for normal hiring volumes.
-- **Reliability.** The script checks for changes every 5 minutes. Failed sends are retried once and then flagged.
+- **Reliability.** The script checks for changes every minute. Failed sends are retried once and then flagged.
 - **Maintainability.** Templates and statuses are edited in the sheet, so routine changes need no developer.
 - **Cost.** No extra software cost if the company already uses Google Workspace.
 

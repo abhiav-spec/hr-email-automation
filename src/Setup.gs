@@ -38,6 +38,8 @@ function setup() {
     return builder.timeBased().atHour(18).everyDays(1).inTimezone(CONFIG.TIME_ZONE);
   });
 
+  markWork_(); // first timer run checks every row
+
   const msg = 'Setup complete.\n\n' +
     'Form (share this link with candidates):\n' + form.getPublishedUrl() + '\n\n' +
     'Form editor:\n' + form.getEditUrl();

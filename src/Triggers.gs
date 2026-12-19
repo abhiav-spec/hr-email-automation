@@ -30,6 +30,7 @@ function onEditInstalled(e) {
   if (!touchedWatched) return;
 
   const now = new Date();
+  let queued = false;
   const startRow = Math.max(firstRow, 2);
   for (let r = startRow; r <= lastRow; r++) {
     // Skip empty rows (for example a status pasted below the data).
@@ -37,5 +38,7 @@ function onEditInstalled(e) {
     if (!id) continue;
     sheet.getRange(r, headerMap['status_changed_at']).setValue(now);
     sheet.getRange(r, headerMap['processing_state']).setValue(CONFIG.STATE.PENDING);
+    queued = true;
   }
+  if (queued) markWork_(); // the next timer run (within a minute) picks it up
 }

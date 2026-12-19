@@ -70,7 +70,7 @@ To go back to Gmail at any time, set `MAIL_PROVIDER` to `gmail` (or delete it).
 1. Select `setup` → **Run**.
 2. **Review permissions** → choose the HR mailbox → **Allow**. The permissions are: Sheets, Forms, send email, Calendar events, run triggers, see your email address.
 3. The setup message shows the **application form link**. Put this link on the careers page.
-4. Check **Triggers**: 5 triggers (processPending every 5 minutes, sendReminders hourly, dailySummary daily ~6 PM, On edit, On form submit).
+4. Check **Triggers**: 5 triggers (processPending every 1 minute, sendReminders hourly, dailySummary daily ~6 PM, On edit, On form submit).
 
 ## 5. Test in test mode (all emails go to `TEST_EMAIL`)
 

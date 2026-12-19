@@ -21,7 +21,7 @@ Nothing to do. The candidate gets "Application received" automatically.
 2. Set **status** to **Round 1 – Scheduled** (or Round 2 / Round 3).
 3. Make sure **send_email** is ticked.
 
-Within about 2 to 7 minutes the system creates a Google Meet meeting, invites the candidate and interviewer, and sends two different emails: the candidate gets the interview invitation, and the interviewer gets an "Interview assigned" email with the candidate's details, phone, CV link, round, time and Meet link. The Meet link appears in the **meet_link** column. A reminder goes out automatically 24 hours before.
+Within about 2 to 3 minutes the system creates a Google Meet meeting, invites the candidate and interviewer, and sends two different emails: the candidate gets the interview invitation, and the interviewer gets an "Interview assigned" email with the candidate's details, phone, CV link, round, time and Meet link. The Meet link appears in the **meet_link** column. A reminder goes out automatically 24 hours before.
 
 ### Change the interview time
 Change **interview_datetime**. The same meeting moves, the Meet link stays the same, and the candidate gets an updated invite and the interviewer gets a new "Interview assigned" email.

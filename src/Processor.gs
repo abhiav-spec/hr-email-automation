@@ -2,8 +2,11 @@
  * Processor.gs
  * Finds candidate rows waiting for an email and sends it.
  *
- * Runs automatically every 5 minutes (time-driven trigger installed by
- * setup()), and can also be run by hand from the editor.
+ * Runs automatically every minute (time-driven trigger installed by
+ * setup()), and can also be run by hand from the editor. To stay well inside
+ * Google's daily trigger-time limit, a run only reads the sheet when there
+ * is work: an HR edit or a new application sets a "work waiting" flag, and
+ * a full check also runs at least every FULL_CHECK_MINUTES as a safety net.
  *
  * A row is sent only when ALL of these are true:
  *   - processing_state is Pending
@@ -38,7 +41,21 @@ function undoMinutes_() {
   return isNaN(v) || v < 0 ? CONFIG.AUTOMATION.UNDO_MINUTES_DEFAULT : v;
 }
 
+/** Marks that rows are waiting, so the next timer run reads the sheet. */
+function markWork_() {
+  PropertiesService.getScriptProperties().setProperty('WORK_WAITING', '1');
+}
+
+/** True when the timer should read the sheet this run. */
+function shouldProcess_() {
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('WORK_WAITING')) return true;
+  const last = parseInt(props.getProperty('LAST_FULL_CHECK') || '0', 10);
+  return Date.now() - last >= CONFIG.AUTOMATION.FULL_CHECK_MINUTES * 60 * 1000;
+}
+
 function processPending() {
+  if (!shouldProcess_()) return; // nothing changed: finish in a fraction of a second
   const started = Date.now();
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(30000)) {
@@ -52,6 +69,13 @@ function processPending() {
     getHeaderMap_(sheet, CONFIG.REQUIRED_CANDIDATE_HEADERS);
     getHeaderMap_(getSheet_(CONFIG.SHEETS.LOG),
       ['timestamp', 'candidate_id', 'template_key', 'to', 'result', 'error', 'event_id']);
+    // Clear the flag before reading, so an edit made during this run sets
+    // it again and is picked up next minute.
+    const props = PropertiesService.getScriptProperties();
+    props.deleteProperty('WORK_WAITING');
+    props.setProperty('LAST_FULL_CHECK', String(Date.now()));
+    let keepWaiting = false;
+
     const rows = getRowObjects_(sheet);
     const waitMs = undoMinutes_() * 60 * 1000;
     const counts = { sent: 0, failed: 0, waiting: 0, waitingApproval: 0, later: 0, noEmail: 0, skipped: 0 };
@@ -59,6 +83,7 @@ function processPending() {
     for (let i = 0; i < rows.length; i++) {
       if (Date.now() - started > CONFIG.AUTOMATION.MAX_RUN_MS) {
         Logger.log('Stopping early to stay under the time limit; the rest waits for the next run.');
+        keepWaiting = true;
         break;
       }
       const row = rows[i];
@@ -78,7 +103,7 @@ function processPending() {
 
       // Undo window: wait until the change is old enough.
       const changedAt = row.status_changed_at instanceof Date ? row.status_changed_at.getTime() : 0;
-      if (changedAt && Date.now() - changedAt < waitMs) { counts.waiting++; continue; }
+      if (changedAt && Date.now() - changedAt < waitMs) { counts.waiting++; keepWaiting = true; continue; }
 
       // Part 7: offer and announcement, each behind an HR manager approval.
       if (action.offer) {
@@ -88,7 +113,7 @@ function processPending() {
           else if (result === 'waiting') counts.waitingApproval++;
         } catch (err) {
           const message = String(err && err.message ? err.message : err);
-          if (message.indexOf(QUOTA_ERROR_PREFIX) === 0) { counts.waiting++; break; }
+          if (message.indexOf(QUOTA_ERROR_PREFIX) === 0) { counts.waiting++; keepWaiting = true; break; }
           const flagged = message.indexOf('Missing value') === 0;
           logSend_({ candidateId: row.candidate_id, templateKey: 'offer', to: row.email,
             result: flagged ? CONFIG.STATE.FLAGGED : CONFIG.STATE.FAILED, error: message });
@@ -149,6 +174,7 @@ function processPending() {
         if (message.indexOf(QUOTA_ERROR_PREFIX) === 0) {
           Logger.log(message);
           counts.waiting++;
+          keepWaiting = true;
           break;
         }
 
@@ -162,6 +188,7 @@ function processPending() {
           // First failure: keep Pending so the next run tries once more.
           state = CONFIG.STATE.PENDING;
           result = 'Retry';
+          keepWaiting = true;
         } else {
           state = CONFIG.STATE.FAILED;
           result = CONFIG.STATE.FAILED;
@@ -176,6 +203,7 @@ function processPending() {
       }
     }
 
+    if (keepWaiting) markWork_();
     Logger.log('processPending: sent ' + counts.sent + ', failed or flagged ' + counts.failed +
       ', waiting ' + counts.waiting + ', waiting approval ' + counts.waitingApproval +
       ', later parts ' + counts.later +

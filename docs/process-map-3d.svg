@@ -112,7 +112,7 @@
 <text x="576.5" y="373.6" font-size="12.5" text-anchor="middle" fill="#3E4C59">status</text>
 <rect x="635.9" y="374.4" width="105.6" height="42" rx="8" fill="#ffffff" stroke="#4FAE90" stroke-width="1.4" opacity="0.96"/>
 <text x="688.7" y="391.4" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1F2933">Timer every</text>
-<text x="688.7" y="408.4" font-size="12.5" text-anchor="middle" fill="#3E4C59">5 min</text>
+<text x="688.7" y="408.4" font-size="12.5" text-anchor="middle" fill="#3E4C59">1 min</text>
 <rect x="925.9" y="390.3" width="105.6" height="42" rx="8" fill="#ffffff" stroke="#7286D6" stroke-width="1.4" opacity="0.96"/>
 <text x="978.7" y="407.3" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1F2933">Meet link +</text>
 <text x="978.7" y="424.3" font-size="12.5" text-anchor="middle" fill="#3E4C59">2 emails</text>
@@ -160,9 +160,9 @@
 <text x="1428" y="374" font-size="12.5" fill="#52606D">In the Candidates tab. 2-minute undo window.</text>
 <circle cx="1404" cy="419" r="13" fill="#8FD3BD"/>
 <text x="1404" y="424" font-size="13" font-weight="700" text-anchor="middle" fill="#1F2933">4</text>
-<text x="1428" y="424" font-size="14" font-weight="700" fill="#1F2933">Timer every 5 minutes</text>
+<text x="1428" y="424" font-size="14" font-weight="700" fill="#1F2933">Timer every minute</text>
 <text x="1428" y="443" font-size="12.5" fill="#52606D">Sends the right email for the new status:</text>
-<text x="1428" y="460" font-size="12.5" fill="#52606D">2 to 7 minutes after the change.</text>
+<text x="1428" y="460" font-size="12.5" fill="#52606D">2 to 3 minutes after the change.</text>
 <circle cx="1404" cy="505" r="13" fill="#A3B2EE"/>
 <text x="1404" y="510" font-size="13" font-weight="700" text-anchor="middle" fill="#1F2933">5</text>
 <text x="1428" y="510" font-size="14" font-weight="700" fill="#1F2933">Round 1 / 2 / 3 Scheduled</text>

@@ -41,7 +41,7 @@ function onFormSubmitInstalled(e) {
 
     // Send "Application received" straight away. An application is not an
     // HR action, so it needs no undo window. If sending fails, the row stays
-    // Pending and the 10-minute timer tries again.
+    // Pending and the timer tries again within a minute.
     if (!duplicate) {
       const candidate = {
         candidate_id: id, name: answers.name, email: answers.email,
@@ -57,6 +57,7 @@ function onFormSubmitInstalled(e) {
         });
       } catch (err) {
         Logger.log('Instant application email failed, timer will retry: ' + err);
+        markWork_();
       }
     }
   } finally {

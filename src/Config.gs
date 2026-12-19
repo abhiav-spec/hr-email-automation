@@ -62,10 +62,13 @@ const CONFIG = {
     UNDO_MINUTES_DEFAULT: 2,
     // How often the timer runs processPending (allowed: 1, 5, 10, 15, 30).
     // 5 minutes + a 2-minute undo window = emails 2 to 7 minutes after a change.
-    TIMER_MINUTES: 5,
+    TIMER_MINUTES: 1,
+    // The timer does a full check at least this often, even when no HR edit
+    // was seen (safety net for edits made by scripts or the Sheets API).
+    FULL_CHECK_MINUTES: 15,
     // Editing any of these columns re-queues the row.
     // Approvals are watched too (Part 7), so an accidental tick can be undone.
-    WATCHED_HEADERS: ['status', 'interview_datetime', 'offer_approved', 'announce_approved'],
+    WATCHED_HEADERS: ['status', 'interview_datetime', 'offer_approved', 'announce_approved', 'send_email'],
     // Reminder window (Part 7): interviews starting between these many hours from now.
     REMINDER_FROM_HOURS: 22,
     REMINDER_TO_HOURS: 25,

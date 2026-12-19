@@ -108,7 +108,7 @@ An edit only marks a row as pending; a separate timed job sends, so HR always ge
 | --- | --- | --- | --- |
 | `onFormSubmitInstalled` | Installable, form submit | On each application | Adds row, assigns `candidate_id`, sets status Applied and pending |
 | `onEditInstalled` | Installable, on edit | On each HR edit | If `status` or interview time changed: stamp `status_changed_at`, set `processing_state` = Pending |
-| `processQueue` | Time-driven | Every 5 minutes (10 in the first plan) | Processes due rows (steps below) |
+| `processQueue` | Time-driven | Every minute; reads the sheet only when an edit is waiting, plus a full check every 15 minutes (10 minutes in the first plan) | Processes due rows (steps below) |
 | `sendReminders` | Time-driven | Every hour | Reminder for interviews starting in 23–24 hours |
 | `dailySummary` | Time-driven | Daily, 6 PM IST | Email to HR: sent, failed and flagged rows |
 

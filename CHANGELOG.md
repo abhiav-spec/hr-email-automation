@@ -2,6 +2,13 @@
 
 All notable changes to this project are listed here, newest first.
 
+## [0.10.1] – 2026-12-19
+
+### Changed
+- Status emails go out **2 to 3 minutes** after HR's change (2-minute undo window, timer every minute)
+- The timer reads the sheet only when an HR edit or a failed send is waiting (`WORK_WAITING` flag), plus a full check every 15 minutes, so a 1-minute timer stays far inside Google's daily trigger-time limit
+- Ticking `send_email` now also queues the row
+
 ## [0.10.0] – 2026-12-19
 
 ### Added

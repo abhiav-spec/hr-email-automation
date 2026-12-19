@@ -76,7 +76,7 @@ Legend: ✅ passed · ⚠️ passed after a fix · ⏳ not run yet
 |---|---|---|---|
 | 32 | Submit the form (live mode) | "Application received" arrives instantly at the candidate's own address | ✅ |
 | 33 | New applicant when the sheet has empty checkbox rows | Row added at the next free row, not row 501 | ✅ |
-| 34 | Status change → email time | Sent 2 to 7 minutes after the change (2-min undo, 5-min timer) | ✅ timer running, 0% errors |
+| 34 | Status change → email time | Sent 2 to 3 minutes after the change (2-min undo, 1-min timer) | ⏳ to re-test after v0.10.1 |
 | 35 | Round 1 – Scheduled with an interviewer | Candidate gets the invite; interviewer gets a separate "Interview assigned" email with candidate details, CV, round, time and Meet link | ⏳ team testing |
 | 36 | Calendar invitation text | Shows role, company and HR contact only (no candidate ID or interviewer email) | ⏳ team testing |
 
